@@ -415,46 +415,77 @@ const EXACT_SLUGS_TO_CANONICAL = {
  'krisala-hiranandani-apartments-near-mumbai-pune-expressway': '/explore/flats-near-mumbai-pune-expressway',
  'krisala-hiranandani-flats-for-sale-in-pune': '/explore/flats-in-hinjewadi',
  'krisala-hiranandani-luxury-apartments-in-pune': '/explore/luxury-apartments-in-hinjewadi',
- 'krisala-hiranandani-hinjewadi-official-website-north-hinjewadi': '/hinjewadi-real-estate',
- 'krisala-hiranandani-hiranandani-hinjewadi-schedule-vip-site-visit-wakad-extension': '/site-address',
- 'krisala-hiranandani-hiranandani-hinjewadi-direct-developer-booking-pune-west-corridor': '/site-address',
+ // High-impression Hiranandani Pune & Hinjewadi equity consolidation -> /hiranandani-pune
+ 'hiranandani-pune': '/hiranandani-pune',
+ 'hiranandani-hinjewadi': '/hiranandani-pune',
+ 'hiranandani-township-hinjewadi': '/hiranandani-pune',
+ 'hiranandani-township-pune': '/hiranandani-pune',
+ 'hiranandani-projects-in-pune': '/hiranandani-pune',
+ 'hiranandani-upcoming-projects-pune': '/hiranandani-pune',
+ 'hiranandani-north-hinjewadi': '/hiranandani-pune',
+ 'house-of-hiranandani-pune': '/hiranandani-pune',
+ 'krisala-hiranandani-hinjewadi-official-website-north-hinjewadi': '/hiranandani-pune',
+ 'krisala-hiranandani-hinjewadi-schedule-vip-site-visit-it-leaders-pune': '/hiranandani-pune',
+ 'krisala-hiranandani-hinjewadi-near-metro-line-3-station-hinjewadi-phase-1': '/hiranandani-pune',
+ 'krisala-hiranandani-hiranandani-hinjewadi-schedule-vip-site-visit-wakad-extension': '/hiranandani-pune',
+ 'krisala-hiranandani-hiranandani-hinjewadi-official-website-nri-investors-pune': '/hiranandani-pune',
  'krisala-hiranandani-hiranandani-hinjewadi-official-website-it-leaders-pune': '/hiranandani-pune',
+ 'krisala-hiranandani-hiranandani-hinjewadi-near-infosys-wipro-circle-mahalunge-smart-city': '/hiranandani-pune',
+ 'krisala-hiranandani-hiranandani-hinjewadi-direct-developer-booking-pune-west-corridor': '/hiranandani-pune',
  'krisala-hiranandani-upcoming-projects-pune-official-website-north-hinjewadi': '/hiranandani-pune',
  'krisala-hiranandani-upcoming-projects-pune-105-acre-integrated-township-pune-west-corridor': '/hiranandani-pune',
- 'krisala-hiranandani-hiranandani-township-hinjewadi-official-website-mahalunge-smart-city': '/hinjewadi-real-estate'
+ 'krisala-hiranandani-upcoming-projects-pune-105-acre-integrated-township-hinjewadi-phase-3': '/hiranandani-pune',
+ 'krisala-hiranandani-upcoming-projects-pune-near-metro-line-3-station-hinjewadi': '/hiranandani-pune',
+ 'krisala-hiranandani-hiranandani-township-hinjewadi-official-website-mahalunge-smart-city': '/hiranandani-pune',
+ 'krisala-hiranandani-township-hinjewadi-official-website-hinjewadi-phase-1': '/hiranandani-pune',
+ 'krisala-hiranandani-3-bhk-hinjewadi-schedule-vip-site-visit-nri-investors-pune': '/hiranandani-pune',
+ // High-impression Krisala Hiranandani Township head brand consolidation -> /
+ 'krisala-hiranandani-pune-official-website-hinjewadi-phase-2': '/',
+ 'krisala-hiranandani-4-bhk-hinjewadi-mumbai-pune-expressway-access-pune-west-corridor': '/',
+ 'krisala-hiranandani-4-bhk-pune-schedule-vip-site-visit-first-equestrian-township': '/',
+ 'krisala-hiranandani-hinjewadi-metro-line-3-megapolis-baner-connectivity-talegaon-industrial': '/',
+ 'krisala-hiranandani-township-hinjewadi-schedule-vip-site-visit-it-leaders-pune': '/',
+ 'hiranandani-cost-sheet-pune': '/hiranandani-price-list-2026',
+ 'hiranandani-sales-office-pune': '/site-address',
+ 'hiranandani-location-map-pune': '/site-address',
+ 'hiranandani-possession-date': '/construction-status',
+ 'hiranandani-reviews-pune': '/reviews'
 };
 
 function resolveCanonicalDestination(slug) {
  if (EXACT_SLUGS_TO_CANONICAL[slug]) return EXACT_SLUGS_TO_CANONICAL[slug];
  if (slug.includes('colosseum') || slug.includes('collosum') || slug.includes('phase-4')) return '/colosseum';
  if (slug.includes('arcadia') || slug.includes('2-bhk') || slug.includes('2bhk') || slug.includes('3-bhk') || slug.includes('3bhk')) {
-  if (slug.includes('price') || slug.includes('cost')) return '/pricing';
+  if (slug.includes('price-list') || slug.includes('cost-sheet')) return '/hiranandani-price-list-2026';
+  if (slug.includes('price') || slug.includes('cost') || slug.includes('payment')) return '/pricing';
   return slug.includes('3-bhk') && !slug.includes('arcadia') ? '/colosseum' : '/arcadia';
  }
  if (slug.includes('sector-icon') || slug.includes('4-bhk') || slug.includes('4bhk') || slug.includes('5-bhk') || slug.includes('5bhk') || slug.includes('duplex') || slug.includes('penthouse') || slug.includes('sky-villa')) return '/icon';
  if (slug.includes('everlyn') || slug.includes('everland')) return '/everlyn';
  if ((slug.includes('racecourse') && slug.includes('della')) || (slug.includes('della-resorts-partnership') && !slug.includes('villa-plot') && !slug.includes('bungalow-plot'))) return '/della-racecourse';
- if (slug.includes('della') || slug.includes('villa-plot') || slug.includes('bungalow-plot') || slug.includes('polo')) return '/della';
+ if (slug.includes('della') || slug.includes('villa-plot') || slug.includes('bungalow-plot') || slug.includes('polo') || slug.includes('kasarsai')) return '/della';
  if (slug.includes('racecourse') || slug.includes('equestrian')) return '/racecourse';
- if (slug.includes('price') || slug.includes('cost') || slug.includes('emi') || slug.includes('payment') || slug.includes('token') || slug.includes('offer')) return '/pricing';
- if (slug.includes('floor-plan') || slug.includes('carpet-area')) return '/floor-plans';
+ if (slug.includes('price-list') || slug.includes('cost-sheet') || slug.includes('all-inclusive-cost')) return '/hiranandani-price-list-2026';
+ if (slug.includes('emi')) return '/hiranandani-emi-calculator';
+ if (slug.includes('price') || slug.includes('cost') || slug.includes('payment') || slug.includes('token') || slug.includes('offer')) return '/pricing';
+ if (slug.includes('floor-plan') || slug.includes('carpet-area') || slug.includes('brochure')) return '/floor-plans';
  if (slug.includes('masterplan') || slug.includes('master-plan')) return '/masterplan';
  if (slug.includes('rera') || slug.includes('possession') || slug.includes('construction') || slug.includes('7-12')) return '/construction-status';
  if (slug.includes('review') || slug.includes('rating')) return '/reviews';
- if (slug.includes('site-address') || slug.includes('location-map') || slug.includes('booking-office') || slug.includes('sales-office') || slug.includes('site-visit') || slug.includes('schedule-vip') || slug.includes('direct-developer-booking') || slug.includes('contact')) return '/site-address';
- if (slug.includes('metro') || slug.includes('ring-road') || slug.includes('expressway') || slug.includes('connectivity') || slug.includes('airport') || slug.includes('infosys') || slug.includes('wipro') || slug.includes('tcs') || slug.includes('cognizant') || slug.includes('barclays')) return '/connectivity';
- if (slug.includes('nri') || slug.includes('usd') || slug.includes('aed')) return '/nri';
+ if (slug.includes('site-address') || slug.includes('location-map') || slug.includes('booking-office') || slug.includes('sales-office') || slug.includes('experience-centre') || slug.includes('baner-office')) return '/site-address';
  if (slug.includes('vs-godrej')) return '/compare/vs-godrej-river-royale';
  if (slug.includes('vs-lodha')) return '/compare/vs-lodha-sylvan';
  if (slug.includes('vs-kolte')) return '/compare/vs-kolte-patil-life-republic';
  if (slug.includes('vs-vtp')) return '/compare/vs-vtp-earth-one';
  if (slug.includes('vs-') || slug.includes('compare') || slug.includes('comparison')) return '/compare';
  if (slug.includes('amenities') || slug.includes('clubhouse')) return '/amenities';
- if (slug.includes('sample-flat') || slug.includes('gallery') || slug.includes('virtual-tour')) return '/gallery';
- if (slug.includes('dr-niranjan') || slug.includes('niranjan-hiranandani') || slug.includes('house-of-hiranandani') || slug.includes('communities-pune') || slug.includes('group-pune') || slug.includes('upcoming-projects-pune') || slug.includes('it-leaders-pune') || slug === 'hiranandani-pune' || slug === 'hiranandani-township-pune') return '/hiranandani-pune';
+ if (slug.includes('sample-flat') || slug.includes('gallery') || slug.includes('virtual-tour') || slug.includes('photos')) return '/gallery';
+ if (slug.includes('nri') || slug.includes('usd') || slug.includes('aed')) return '/nri';
+ if (slug.includes('dr-niranjan') || slug.includes('niranjan-hiranandani') || slug.includes('house-of-hiranandani') || slug.includes('communities-pune') || slug.includes('group-pune') || slug.includes('upcoming-projects-pune') || slug.includes('projects-in-pune') || slug.includes('hiranandani-pune') || slug.includes('hiranandani-hinjewadi') || slug.includes('hiranandani-township') || slug.includes('flats-in-pune')) return '/hiranandani-pune';
+ if (slug.includes('metro') || slug.includes('ring-road') || slug.includes('expressway') || slug.includes('connectivity') || slug.includes('airport') || slug.includes('infosys') || slug.includes('wipro') || slug.includes('tcs') || slug.includes('cognizant') || slug.includes('barclays')) return '/connectivity';
  if (slug.includes('north-hinjewadi')) return '/north-hinjewadi';
- if (slug.includes('hinjewadi-real-estate') || slug.includes('hiranandani-hinjewadi') || slug.includes('mahalunge-smart-city')) return '/hinjewadi-real-estate';
- if (slug.includes('pune-real-estate') || slug.includes('flats-in-pune') || slug.includes('flats-for-sale') || slug.includes('luxury-apartments-in-pune')) return '/pune-real-estate';
+ if (slug.includes('hinjewadi-real-estate') || slug.includes('mahalunge-smart-city')) return '/hinjewadi-real-estate';
+ if (slug.includes('pune-real-estate')) return '/pune-real-estate';
  return '/';
 }
 
