@@ -378,12 +378,7 @@ const CURATED_EXPLORE_SLUGS = new Set([
  'krisala-hiranandani-rental-yield-it-professionals',
  'krisala-hiranandani-sample-flat-3d-tour',
  'krisala-hiranandani-site-visit-cab-booking',
- 'krisala-hiranandani-vs-kasturi-the-balmoral-towers',
- 'krisala-hiranandani-vs-kohinoor-coral-hinjewadi',
  'krisala-hiranandani-vs-pride-purple-park-connect',
- 'krisala-hiranandani-vs-rohan-nidita-hinjewadi',
- 'krisala-hiranandani-vs-shapoorji-joyville-hinjewadi',
- 'krisala-hiranandani-vs-vilas-javdekar-yashwin',
  'luxury-apartments-in-hinjewadi',
  'luxury-flats-above-2-crore-pune',
  'luxury-penthouses-in-pune',
@@ -403,6 +398,11 @@ const EXACT_SLUGS_TO_CANONICAL = {
  'krisala-hiranandani-vs-kolte-patil-life-republic': '/compare/vs-kolte-patil-life-republic',
  'krisala-hiranandani-vs-lodha-sylvan-hinjewadi': '/compare/vs-lodha-sylvan',
  'krisala-hiranandani-vs-vtp-earth-one-mahalunge': '/compare/vs-vtp-earth-one',
+ 'krisala-hiranandani-vs-kasturi-the-balmoral-towers': '/compare/vs-kasturi-balmoral',
+ 'krisala-hiranandani-vs-kohinoor-coral-hinjewadi': '/compare/vs-kohinoor-tinsel-coral',
+ 'krisala-hiranandani-vs-rohan-nidita-hinjewadi': '/compare/vs-rohan-nidita',
+ 'krisala-hiranandani-vs-shapoorji-joyville-hinjewadi': '/compare/vs-shapoorji-joyville-hinjewadi',
+ 'krisala-hiranandani-vs-vilas-javdekar-yashwin': '/compare/vs-vilas-javdekar-yashwin',
  'krisala-hiranandani-duplex-penthouses-hinjewadi': '/explore/duplex-apartments-in-hinjewadi',
  'krisala-hiranandani-apartments-near-tcs-sahyadri-park-hinjewadi': '/explore/krisala-hiranandani-apartments-near-tcs-phase-3-hinjewadi',
  'krisala-hiranandani-apartments-near-cognizant-hinjewadi': '/explore/krisala-hiranandani-apartments-near-infosys-hinjewadi',
@@ -454,35 +454,54 @@ const EXACT_SLUGS_TO_CANONICAL = {
 
 function resolveCanonicalDestination(slug) {
  if (EXACT_SLUGS_TO_CANONICAL[slug]) return EXACT_SLUGS_TO_CANONICAL[slug];
- if (slug.includes('colosseum') || slug.includes('collosum') || slug.includes('phase-4')) return '/colosseum';
- if (slug.includes('arcadia') || slug.includes('2-bhk') || slug.includes('2bhk') || slug.includes('3-bhk') || slug.includes('3bhk')) {
-  if (slug.includes('price-list') || slug.includes('cost-sheet')) return '/hiranandani-price-list-2026';
-  if (slug.includes('price') || slug.includes('cost') || slug.includes('payment')) return '/pricing';
-  return slug.includes('3-bhk') && !slug.includes('arcadia') ? '/colosseum' : '/arcadia';
- }
- if (slug.includes('sector-icon') || slug.includes('4-bhk') || slug.includes('4bhk') || slug.includes('5-bhk') || slug.includes('5bhk') || slug.includes('duplex') || slug.includes('penthouse') || slug.includes('sky-villa')) return '/icon';
- if (slug.includes('everlyn') || slug.includes('everland')) return '/everlyn';
- if ((slug.includes('racecourse') && slug.includes('della')) || (slug.includes('della-resorts-partnership') && !slug.includes('villa-plot') && !slug.includes('bungalow-plot'))) return '/della-racecourse';
- if (slug.includes('della') || slug.includes('villa-plot') || slug.includes('bungalow-plot') || slug.includes('polo') || slug.includes('kasarsai')) return '/della';
- if (slug.includes('racecourse') || slug.includes('equestrian')) return '/racecourse';
- if (slug.includes('price-list') || slug.includes('cost-sheet') || slug.includes('all-inclusive-cost')) return '/hiranandani-price-list-2026';
- if (slug.includes('emi')) return '/hiranandani-emi-calculator';
- if (slug.includes('price') || slug.includes('cost') || slug.includes('payment') || slug.includes('token') || slug.includes('offer')) return '/pricing';
- if (slug.includes('floor-plan') || slug.includes('carpet-area') || slug.includes('brochure')) return '/floor-plans';
- if (slug.includes('masterplan') || slug.includes('master-plan')) return '/masterplan';
- if (slug.includes('rera') || slug.includes('possession') || slug.includes('construction') || slug.includes('7-12')) return '/construction-status';
- if (slug.includes('review') || slug.includes('rating')) return '/reviews';
- if (slug.includes('site-address') || slug.includes('location-map') || slug.includes('booking-office') || slug.includes('sales-office') || slug.includes('experience-centre') || slug.includes('baner-office')) return '/site-address';
+ const hasTok = (...toks) => toks.some(t => new RegExp(`(?:^|-)${t}(?:-|$)`).test(slug));
+ // 1. Competitor comparison queries ALWAYS consolidate to canonical /compare/* hubs first
+ if (slug.includes('vs-godrej-evergreen')) return '/compare/vs-godrej-evergreen-square';
  if (slug.includes('vs-godrej')) return '/compare/vs-godrej-river-royale';
  if (slug.includes('vs-lodha')) return '/compare/vs-lodha-sylvan';
  if (slug.includes('vs-kolte')) return '/compare/vs-kolte-patil-life-republic';
  if (slug.includes('vs-vtp')) return '/compare/vs-vtp-earth-one';
- if (slug.includes('vs-') || slug.includes('compare') || slug.includes('comparison')) return '/compare';
- if (slug.includes('amenities') || slug.includes('clubhouse')) return '/amenities';
- if (slug.includes('sample-flat') || slug.includes('gallery') || slug.includes('virtual-tour') || slug.includes('photos')) return '/gallery';
- if (slug.includes('nri') || slug.includes('usd') || slug.includes('aed')) return '/nri';
+ if (slug.includes('vs-blue-ridge')) return '/compare/vs-blue-ridge-township-hinjewadi';
+ if (slug.includes('vs-megapolis')) return '/compare/vs-megapolis-hinjewadi';
+ if (slug.includes('vs-kasturi')) return '/compare/vs-kasturi-balmoral';
+ if (slug.includes('vs-rohan-nidita') || slug.includes('vs-rohan-viti')) return '/compare/vs-rohan-nidita';
+ if (slug.includes('vs-shapoorji') || slug.includes('vs-joyville')) return '/compare/vs-shapoorji-joyville-hinjewadi';
+ if (slug.includes('vs-vilas') || slug.includes('vs-yashwin')) return '/compare/vs-vilas-javdekar-yashwin';
+ if (slug.includes('vs-kohinoor')) return '/compare/vs-kohinoor-tinsel-coral';
+ if (slug.includes('vs-pride') || slug.includes('park-connect')) return '/explore/krisala-hiranandani-vs-pride-purple-park-connect';
+ if (slug.includes('vs-') || hasTok('compare', 'comparison')) return '/compare';
+ // 2. Explicit Possession & RERA timeline consolidation (before enclaves unless enclave launch dominates)
+ if (slug.includes('possession-date') || slug.includes('possession-dates') || slug.includes('possession-timeline') || slug.includes('ready-possession')) {
+  return '/construction-status';
+ }
+ // 3. Sector-specific enclaves & configurations
+ if (slug.includes('colosseum') || slug.includes('collosum') || slug.includes('phase-4')) return '/colosseum';
+ if (slug.includes('arcadia') || slug.includes('2-bhk') || slug.includes('2bhk') || slug.includes('3-bhk') || slug.includes('3bhk')) {
+  if (slug.includes('price-list') || slug.includes('cost-sheet')) return '/hiranandani-price-list-2026';
+  if (hasTok('price', 'prices', 'payment', 'payment-plan', 'cost-sheet') || slug.includes('cost-sheet')) return '/pricing';
+  return slug.includes('3-bhk') && !slug.includes('arcadia') ? '/colosseum' : '/arcadia';
+ }
+ if (slug.includes('sector-icon') || slug.includes('4-bhk') || slug.includes('4bhk') || slug.includes('5-bhk') || slug.includes('5bhk') || hasTok('duplex', 'duplexes', 'penthouse', 'penthouses', 'sky-villa', 'skyvilla')) return '/icon';
+ if (slug.includes('everlyn') || slug.includes('everland')) return '/everlyn';
+ if ((slug.includes('racecourse') && slug.includes('della')) || (slug.includes('della-resorts-partnership') && !slug.includes('villa-plot') && !slug.includes('bungalow-plot'))) return '/della-racecourse';
+ if (slug.includes('della') || slug.includes('villa-plot') || slug.includes('bungalow-plot') || hasTok('polo', 'kasarsai')) return '/della';
+ if (slug.includes('racecourse') || slug.includes('equestrian')) return '/racecourse';
+ // 4. Transactional pricing, floor-plan, EMI & RERA
+ if (slug.includes('price-list') || slug.includes('cost-sheet') || slug.includes('all-inclusive-cost')) return '/hiranandani-price-list-2026';
+ if (hasTok('emi', 'emi-calculator', 'home-loan-emi')) return '/hiranandani-emi-calculator';
+ if (hasTok('price', 'prices', 'payment', 'token', 'offer') || slug.includes('payment-plan')) return '/pricing';
+ if (slug.includes('floor-plan') || slug.includes('carpet-area') || hasTok('brochure', 'brochure-download')) return '/floor-plans';
+ if (slug.includes('masterplan') || slug.includes('master-plan')) return '/masterplan';
+ if (hasTok('rera', 'maharera', 'possession', 'construction', '7-12')) return '/construction-status';
+ if (hasTok('review', 'reviews', 'rating', 'ratings', 'feedback')) return '/reviews';
+ if (slug.includes('site-address') || slug.includes('location-map') || slug.includes('booking-office') || slug.includes('sales-office') || slug.includes('experience-centre') || slug.includes('baner-office')) return '/site-address';
+ if (hasTok('amenities', 'amenity', 'clubhouse')) return '/amenities';
+ if (slug.includes('sample-flat') || hasTok('gallery', 'virtual-tour', 'photos')) return '/gallery';
+ if (hasTok('nri', 'usd', 'aed', 'dubai', 'london', 'singapore')) return '/nri';
+ // 5. High-authority local & Hiranandani Pune entities
+ if (hasTok('marunji') && slug.includes('hiranandani')) return '/explore/hiranandani-marunji';
  if (slug.includes('dr-niranjan') || slug.includes('niranjan-hiranandani') || slug.includes('house-of-hiranandani') || slug.includes('communities-pune') || slug.includes('group-pune') || slug.includes('upcoming-projects-pune') || slug.includes('projects-in-pune') || slug.includes('hiranandani-pune') || slug.includes('hiranandani-hinjewadi') || slug.includes('hiranandani-township') || slug.includes('flats-in-pune')) return '/hiranandani-pune';
- if (slug.includes('metro') || slug.includes('ring-road') || slug.includes('expressway') || slug.includes('connectivity') || slug.includes('airport') || slug.includes('infosys') || slug.includes('wipro') || slug.includes('tcs') || slug.includes('cognizant') || slug.includes('barclays')) return '/connectivity';
+ if (hasTok('metro', 'ring-road', 'expressway', 'connectivity', 'airport', 'infosys', 'wipro', 'tcs', 'cognizant', 'barclays', 'capgemini') || slug.includes('ring-road') || slug.includes('metro-line')) return '/connectivity';
  if (slug.includes('north-hinjewadi')) return '/north-hinjewadi';
  if (slug.includes('hinjewadi-real-estate') || slug.includes('mahalunge-smart-city')) return '/hinjewadi-real-estate';
  if (slug.includes('pune-real-estate')) return '/pune-real-estate';

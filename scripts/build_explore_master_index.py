@@ -152,7 +152,7 @@ body {{ background-color: var(--bg-dark); color: var(--text-main); font-family: 
 .footer {{ background: #050608; border-top: 1px solid rgba(197, 160, 89, 0.2); padding: 60px 0 30px; font-size: 0.88rem; color: var(--text-muted); margin-top: 60px; }}
 </style>
 <title>Township Explorer &amp; Buyer Directory | Krisala Hiranandani Pune</title>
-<meta name="description" content="Explore 68 curated residential &amp; investment guides for Krisala Hiranandani 105-acre township in North Hinjewadi, Pune: 2–4 BHK apartments, Della villa plots, pricing &amp; RERA sanctions."/>
+<meta name="description" content="Explore curated buyer &amp; investment guides for Krisala Hiranandani Township Pune: 2–4 BHK flats from ₹79L*, Della villa plots ₹3.75Cr*, pricing &amp; RERA."/>
 <meta name="keywords" content="Krisala Hiranandani Township Pune, Hiranandani Pune guides, Hinjewadi flats directory, Della 5000 sq.ft. villa plots"/>
 <meta content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" name="robots"/>
 <link href="https://krisalahiranandanitownships.com/explore" id="seoCanonical" rel="canonical"/>
@@ -166,8 +166,8 @@ body {{ background-color: var(--bg-dark); color: var(--text-main); font-family: 
       "@id": "https://krisalahiranandanitownships.com/explore#webpage",
       "url": "https://krisalahiranandanitownships.com/explore",
       "name": "Township Explorer & Buyer Directory | Krisala Hiranandani Pune",
-      "description": "Curated real estate directory covering 68 buyer, transit, payment plan, and comparison guides for North Hinjewadi.",
-      "dateModified": "2026-11-25",
+      "description": "Curated real estate directory covering buyer, transit, payment plan, and comparison guides for North Hinjewadi.",
+      "dateModified": "2026-11-28",
       "speakable": {{
         "@type": "SpeakableSpecification",
         "cssSelector": ["#ai-overview-summary", "h1"]
@@ -214,12 +214,12 @@ body {{ background-color: var(--bg-dark); color: var(--text-main); font-family: 
         <span class="badge-item">MahaRERA PR1260002500600</span>
         <span class="badge-item">MahaRERA Agent A031262401295</span>
       </div>
-      <h1 class="hero-title">Township Explorer &amp; <span>68 Curated Buyer Guides</span></h1>
+      <h1 class="hero-title">Township Explorer &amp; <span>{len(pages)} Curated Buyer Guides</span></h1>
       <p class="hero-subtitle">Structured micro-market, configuration, payment schedule, and IT-corridor guides across the 105-acre estate in North Hinjewadi, Pune.</p>
       
       <div id="ai-overview-summary" style="max-width: 880px; margin: 0 auto 28px; background: rgba(16, 18, 26, 0.9); border: 1px solid rgba(197, 160, 89, 0.35); border-radius: 10px; padding: 20px 24px; text-align: left;">
         <h2 style="font-family: var(--font-heading); color: var(--gold-bright); font-size: 1.3rem; margin-bottom: 8px;">What topics are covered in the Township Explorer Directory?</h2>
-        <p style="color: #e2e8f0; font-size: 0.92rem; line-height: 1.65; margin: 0;">This curated index organizes 68 dedicated residential guides covering 2, 3, and 4 BHK apartments (from ₹79L*), 5,000 sq.ft. Della Villa Plots (from ₹3.75 Cr*), 20:80 payment schedules, IT park commute distances to Infosys and TCS, NRI FEMA norms, and Pune West project comparisons.</p>
+        <p style="color: #e2e8f0; font-size: 0.92rem; line-height: 1.65; margin: 0;">This curated index organizes {len(pages)} dedicated residential guides covering 2, 3, and 4 BHK apartments (from ₹79L*), 5,000 sq.ft. Della Villa Plots (from ₹3.75 Cr*), 20:80 payment schedules, IT park commute distances to Infosys and TCS, NRI FEMA norms, and Pune West project comparisons.</p>
       </div>
 
       <div style="display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin-bottom: 25px;">
