@@ -38,8 +38,8 @@ CORE_PAGES = [
     ("/pmrda-ring-road-villages-map", "0.95", "weekly", "/public/everlyn/masterplan/master_layout_hq.webp", "PMRDA 128m Ring Road Villages List & Map"),
     ("/hinjewadi-it-park-companies-directory", "0.90", "weekly", "/public/della_racecourse/della_pune_entrance_grand_gate.webp", "Hinjewadi IT Park Phase 1, 2 & 3 Companies Directory"),
     ("/maharera-project-verification-guide", "0.90", "weekly", "/public/township_grand/krisala_hiranandani_legacy_hero.webp", "MahaRERA Project Verification & 7/12 Extract Guide"),
-    ("/floor-plans", "0.90", "weekly", "/public/everlyn/floorplans/plan_booklet_1.webp", "Krisala Hiranandani 2, 3 & 4 BHK Floor Plans"),
-    ("/masterplan", "0.90", "weekly", "/public/everlyn/masterplan/master_layout_hq.webp", "105-Acre Integrated Township Masterplan"),
+    ("/floor-plans", "0.90", "weekly", "/public/everlyn/floorplans/unit_plan_1.webp", "Krisala Hiranandani 2, 3 & 4 BHK CAD Unit Floor Plans"),
+    ("/masterplan", "0.90", "weekly", "/public/township_grand/township_aerial_birds_eye_master_view.webp", "105-Acre Integrated Township 3D Aerial Masterplan"),
     ("/construction-status", "0.90", "weekly", "/public/everlyn/hero/hero_alt_2.webp", "Construction Status & MahaRERA Possession Timeline"),
     ("/connectivity", "0.90", "weekly", "/public/della_racecourse/della_pune_entrance_grand_gate.webp", "North Hinjewadi Metro Line 3 & Expressway Connectivity"),
     ("/site-address", "0.90", "weekly", "/public/della_racecourse/della_pune_experience_center.webp", "Site Address & Experience Center North Hinjewadi"),
@@ -131,6 +131,7 @@ def build_core_sitemap():
             lines.append("    <image:image>")
             lines.append(f"      <image:loc>{BASE_URL}{img}</image:loc>")
             lines.append(f"      <image:title>{esc(caption)}</image:title>")
+            lines.append(f"      <image:caption>{esc(caption)} at Krisala Hiranandani Township, North Hinjewadi Pune.</image:caption>")
             lines.append("    </image:image>")
         lines.append("  </url>")
     lines.append("</urlset>")

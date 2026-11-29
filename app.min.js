@@ -1748,6 +1748,7 @@ price: '₹82.99 Lakh*',
 config: '2, 3, 4 BHK & Sky Duplexes (765 – 1,600 sq.ft)',
 rera: 'PR1260002500600',
 img: '/public/imported/the_colosseum_grand_facade_hq.webp',
+ alt: 'Low-angle twilight view of sculpted stone coffered portico and Corinthian columns — Codename Colosseum Phase 4',
 desc: 'Monumental B+G+27 classical Roman-inspired residences featuring grand Corinthian columns, private viewing sundecks, and exclusive pre-launch allotment benefits.',
 url: '/colosseum'
 },
@@ -1759,6 +1760,7 @@ price: '₹2.10 Crore*',
 config: '3 & 4 BHK Luxury & Duplex Mansions',
 rera: 'PR1260002600818',
 img: '/public/imported/everlyn_penthouse_terrace_hq.webp',
+ alt: 'Four arched-crown Sector Icon towers glowing at sunset beside curved boulevard — Sector Icon',
 desc: 'The pinnacle of luxury in North Hinjawadi. Soaring 18-ft ceilings, imported Italian statuario marble, bespoke private elevator foyers, and 52 curated lifestyle amenities.',
 url: '/icon'
 },
@@ -1770,6 +1772,7 @@ price: '₹79.00 Lakh*',
 config: '2 & 3 BHK Luxury Residences',
 rera: 'PR1260002502438',
 img: '/public/imported/everlyn_clubhouse_grand_pool_hq.webp',
+ alt: 'Porte-cochere drop-off portico with crystal chandelier, Tuscan columns, and valet lane — Sector Arcadia',
 desc: 'Classical Greco-Roman towers with manicured podium gardens, private sundecks, wellness clubhouses, and seamless 15-minute connectivity to Hinjewadi Phase 1 IT hub.',
 url: '/arcadia'
 },
@@ -1781,6 +1784,7 @@ price: '₹3.75 Crore*',
 config: '5,000 Sq.Ft. Villa Plots & 98 Villas',
 rera: 'Sanctioned Master Enclave',
 img: '/public/imported/della_equestrian_championship_track_hq.webp',
+ alt: 'Della Townships narrative card beside stone stairway and twilight glamping villa tents — Della Resort District',
 desc: "India's first 8-acre private equestrian racecourse & polo arena within a residential township, paired with Della's 5-star resort hospitality, 98 Private Luxury Villas & 5,000 sq.ft. freehold villa plots.",
 url: '/della'
 }
@@ -1788,7 +1792,7 @@ url: '/della'
 function renderSpotlight(sec) {
 card.innerHTML = `
 <div class="sector-spotlight-media">
-<img src="${sec.img}" alt="${sec.name} Krisala Hiranandani Township" loading="lazy" width="600" height="400">
+<img src="${sec.img}" alt="${sec.alt || sec.name}" loading="lazy" width="600" height="400">
 <span style="position:absolute; top:16px; left:16px; background:rgba(9,10,15,0.85); border:1px solid rgba(197,160,89,0.4); color:var(--gold-bright); font-size:0.75rem; font-weight:700; padding:4px 12px; border-radius:20px;">
 ${sec.badge}
 </span>
@@ -1889,7 +1893,7 @@ modal.innerHTML = `
 <div class="maharera-docket-wrapper">
 <div class="maharera-header-strip">
 <div style="display:flex; align-items:center; gap:12px;">
-<img src="/public/maharera_logo.svg" alt="MahaRERA Stamp" width="140" height="36" style="height:34px; width:auto;">
+<img src="/public/maharera_logo.svg" alt="MahaRERA statutory registration badge (PR1260002500600 / PR1260002600818 / PR1260002502438) for Krisala Hiranandani Pune" width="140" height="36" style="height:34px; width:auto;">
 <div>
 <h3 id="mahareraModalTitle" style="margin:0; font-family:var(--font-heading); font-size:1.3rem; color:#fff;">MahaRERA Project Sanctions</h3>
 <div style="font-size:0.75rem; color:var(--text-muted); margin-top:2px;">Government of Maharashtra • Real Estate Regulatory Authority Compliance</div>
