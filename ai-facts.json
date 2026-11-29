@@ -1,11 +1,12 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "project": "Krisala Hiranandani Township Pune",
-  "last_updated": "2026-11-25T12:10:00+05:30",
+  "last_updated": "2026-11-29T18:20:00+05:30",
   "canonical_url": "https://krisalahiranandanitownships.com/",
   "brand_hub_url": "https://krisalahiranandanitownships.com/hiranandani-pune",
   "price_list_url": "https://krisalahiranandanitownships.com/hiranandani-price-list-2026",
   "explore_directory_url": "https://krisalahiranandanitownships.com/explore",
+  "html_sitemap_url": "https://krisalahiranandanitownships.com/html-sitemap",
   "entity_definitions": {
     "developer": "Hiranandani Communities & Krisala Developers Joint Venture",
     "chairman": "Dr. Niranjan Hiranandani",
@@ -61,8 +62,8 @@
       "name": "The Colosseum (Phase 4)",
       "url": "https://krisalahiranandanitownships.com/colosseum",
       "maharera": "PR1260002600818",
-      "configurations": "B+G+27 Roman Neoclassical 2 & 3 BHK (1,050-1,250 sq.ft.)",
-      "starting_price": "₹82.99 Lakhs* (2 BHK) / ₹1.25 Crore* (3 BHK)",
+      "configurations": "5 Roman B+G+27 Towers (6+ Acres): 2 BHK Small/Large (765-819 sq.ft.), 3 BHK Small/Large/Ultra (1,025-1,330 sq.ft.) & 4 BHK Ultra (1,600 sq.ft.)",
+      "starting_price": "₹82.99 Lakhs* (2 BHK Small) to ₹1.85 Crore* (4 BHK Ultra)",
       "possession_target": "December 2029"
     },
     {

@@ -65,6 +65,7 @@ CORE_PAGES = [
     ("/compare/vs-vilas-javdekar-yashwin", "0.85", "weekly", "/public/everlyn/hero/hero_alt_1.webp", "Krisala Hiranandani vs VJ Yashwin Hinjewadi"),
     ("/compare/vs-kohinoor-tinsel-coral", "0.85", "weekly", "/public/everlyn/hero/hero_alt_1.webp", "Krisala Hiranandani vs Kohinoor Coral & Westview"),
     ("/knowledge-hub", "0.85", "weekly", "/public/everlyn/hero/hero_main_hq.webp", "Pune Property & MahaRERA Knowledge Hub"),
+    ("/html-sitemap", "0.90", "daily", "/public/township_grand/krisala_hiranandani_grand_entrance_hero.webp", "Complete HTML Township Sitemap & URL Directory"),
     ("/contact", "0.80", "monthly", "/public/township_grand/krisala_hiranandani_grand_entrance_hero.webp", "Sales Partner Desk Contact Propsmart Realty"),
     ("/privacy-policy", "0.40", "monthly", "", ""),
     ("/terms-and-conditions", "0.40", "monthly", "", ""),
