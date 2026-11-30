@@ -1,4 +1,4 @@
-const CACHE_NAME = 'krisala-hiranandani-v19';
+const CACHE_NAME = 'krisala-hiranandani-v20';
 const OFFLINE_URL = '/offline.html';
 
 const CORE_ASSETS = [
