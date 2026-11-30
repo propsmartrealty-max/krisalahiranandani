@@ -42,7 +42,7 @@
  .hero-bg { position: absolute; inset: 0; z-index: 0; }
  .hero-bg img, .hero-bg picture { width: 100%; height: 100%; object-fit: cover; display: block; }
  .hero-overlay { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,10,15,0.7) 0%, rgba(9,10,15,0.4) 50%, #090a0f 100%); z-index: 1; }
- .hero-content { position: relative; z-index: 2; text-align: center; max-width: 900px; margin: 0 auto; padding: 120px 20px 60px; }
+ .hero-content { position: relative; z-index: 2; text-align: center; max-width: 900px; margin: 0 auto; padding: 96px 20px 44px; }
  .hero-title { font-family: var(--font-heading); font-size: clamp(2.5rem, 6vw, 4.8rem); line-height: 1.1; margin-bottom: 20px; font-weight: 700; color: #fff; }
  .hero-title span { color: var(--gold-bright); }
  .hero-subtitle { font-size: clamp(0.9rem, 2vw, 1.2rem); color: var(--text-muted); margin-bottom: 30px; letter-spacing: 2px; text-transform: uppercase; font-weight: 500; font-family: var(--font-body); }
@@ -142,7 +142,7 @@
 <link href="/public/fonts/phosphor.min.css" rel="stylesheet"/>
 </noscript>
 <!-- Asynchronous Global Stylesheet (Non-Blocking Core Web Vitals) -->
-<link href="/style.min.css?v=20261127_v1" rel="stylesheet"/>
+<link href="/style.min.css?v=20261130_ui1" rel="stylesheet"/>
 <link href="manifest.json" rel="manifest"/>
 <meta content="#08080a" name="theme-color"/>
 <!-- OpenGraph & Twitter Social Cards -->
@@ -691,8 +691,9 @@
  ============================ */
 
  .hero-arcadia {
- min-height: 80vh;
- padding-top: 110px;
+ min-height: 76vh;
+ padding-top: 96px;
+ padding-bottom: 44px;
  background: linear-gradient(
  160deg,
  rgba(8, 8, 10, 0.55) 0%,
@@ -1489,7 +1490,7 @@
  </p>
 </div>
 <!-- Colosseum Master Pricing & Early Bird Matrix -->
-<div style="background: rgba(255,255,255,0.02); border: 1px solid rgba(197,160,89,0.3); border-radius: var(--border-radius); padding: 30px; margin-top: 35px; overflow-x: auto;">
+<div class="table-wrap" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(197,160,89,0.3); border-radius: var(--border-radius); padding: 24px; margin-top: 32px; overflow-x: auto;">
 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; flex-wrap: wrap; gap: 15px;">
 <div>
 <span class="badge" style="background: rgba(212,175,55,0.2);"><i class="ph ph-crown"></i> 5 Roman Towers • 6+ Acres Phase 4</span>
@@ -2333,6 +2334,6 @@ By submitting this form, you authorise Krisala Hiranandani partner to contact yo
  calcArcadiaEMI();
  });
  </script>
-<script defer="" src="/app.min.js?v=20261127_v1"></script>
+<script defer="" src="/app.min.js?v=20261130_ui1"></script>
 </body>
 </html>

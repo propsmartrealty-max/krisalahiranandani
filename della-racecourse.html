@@ -42,7 +42,7 @@
 <!-- Stylesheets -->
 <link href="/public/fonts/phosphor.min.css" media="print" onload="this.media='all'" rel="stylesheet"/>
 <noscript><link href="/public/fonts/phosphor.min.css" rel="stylesheet"/></noscript>
-<link href="/style.min.css?v=20261127_v1" rel="stylesheet"/>
+<link href="/style.min.css?v=20261130_ui1" rel="stylesheet"/>
 <!-- Google Consent Mode v2 & Analytics -->
 <script>
 window.dataLayer = window.dataLayer || [];
@@ -256,17 +256,17 @@ gtag('consent', 'default', {
 body { background: var(--bg-dark); color: var(--text-main); font-family: var(--font-body); line-height: 1.6; overflow-x: hidden; margin: 0; }
 .della-rc-hero {
   position: relative;
-  min-height: 90vh;
+  min-height: auto;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 130px 20px 70px;
+  padding: 108px 20px 56px;
   background: linear-gradient(180deg, rgba(5,6,8,0.74) 0%, rgba(9,10,15,0.92) 100%), url('/public/della_racecourse/della_pune_racecourse_hero_banner.webp') center/cover no-repeat;
   text-align: center;
 }
 .della-rc-subnav {
   position: sticky;
-  top: 66px;
+  top: 62px;
   z-index: 950;
   background: rgba(5,6,8,0.94);
   backdrop-filter: blur(12px);
@@ -275,6 +275,11 @@ body { background: var(--bg-dark); color: var(--text-main); font-family: var(--f
   padding: 10px 16px;
   overflow-x: auto;
   white-space: nowrap;
+}
+@media (max-width: 1180px) {
+  .della-rc-hero { padding: 86px 16px 42px; }
+  .della-rc-subnav { top: 58px; padding: 8px 12px; }
+  .della-rc-subnav-inner { justify-content: flex-start; gap: 10px; }
 }
 .della-rc-subnav-inner {
   max-width: 1360px;
@@ -326,22 +331,29 @@ body { background: var(--bg-dark); color: var(--text-main); font-family: var(--f
 </head>
 <body>
 <!-- Primary Navigation Header -->
-<header style="position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: rgba(5, 6, 8, 0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(197, 160, 89, 0.25); padding: 12px 0;">
-<div style="max-width: 1380px; margin: 0 auto; padding: 0 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
-<a href="/" style="display: flex; align-items: center; text-decoration: none;">
-<img alt="Krisala Hiranandani Township header monogram — Della 40-Acre Racecourse Resort" height="38" src="/public/krisala-hiranandani-logo.webp" style="height: 38px; width: auto;" width="160"/>
+<header class="navbar" id="navbar">
+<div class="container nav-container">
+<a aria-label="Krisala Hiranandani Home" class="logo" href="/">
+<img alt="Krisala Hiranandani Township header monogram — Della 40-Acre Racecourse Resort" class="header-logo" height="38" src="/public/krisala-hiranandani-logo.webp" width="160"/>
 </a>
-<nav aria-label="Primary Navigation" style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap;">
-<a href="/" style="color: #fff; text-decoration: none; font-weight: 500; font-size: 0.88rem;">Township Home</a>
-<a href="/della-racecourse" style="color: var(--gold-bright); text-decoration: none; font-weight: 700; font-size: 0.88rem; border-bottom: 2px solid var(--gold-bright); padding-bottom: 2px;">Della Racecourse</a>
-<a href="/della" style="color: #fff; text-decoration: none; font-weight: 500; font-size: 0.88rem;">Villa Plots</a>
-<a href="/masterplan" style="color: #fff; text-decoration: none; font-weight: 500; font-size: 0.88rem;">Master Plan</a>
-<a href="/pricing" style="color: #fff; text-decoration: none; font-weight: 500; font-size: 0.88rem;">Price List</a>
-<a href="/contact" style="color: #fff; text-decoration: none; font-weight: 500; font-size: 0.88rem;">Contact</a>
-<a href="https://wa.me/917744009295?text=Hello%2C%20I%20am%20interested%20in%20Della%20Racecourse%20Pune%20at%20Krisala%20Hiranandani%20Township%20Hinjewadi%2C%20Pune.%20Please%20share%20the%20brochure%20and%20cost%20sheet." rel="noopener noreferrer" style="background: #25D366; color: #fff; padding: 9px 16px; border-radius: 6px; font-weight: 700; font-size: 0.84rem; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;" target="_blank">
-<i class="ph ph-whatsapp-logo"></i> WhatsApp Desk
-      </a>
+<nav aria-label="Primary Navigation" class="nav-links" id="navLinks">
+<a class="nav-link" href="/">Township Home</a>
+<a class="nav-link active" href="/della-racecourse">Della Racecourse</a>
+<a class="nav-link" href="/della">Villa Plots</a>
+<a class="nav-link" href="/masterplan">Master Plan</a>
+<a class="nav-link" href="/pricing">Price List</a>
+<a class="nav-link" href="/contact">Contact</a>
 </nav>
+<div class="header-actions">
+<a class="btn-primary" href="https://wa.me/917744009295?text=Hello%2C%20I%20am%20interested%20in%20Della%20Racecourse%20Pune%20at%20Krisala%20Hiranandani%20Township%20Hinjewadi%2C%20Pune.%20Please%20share%20the%20brochure%20and%20cost%20sheet." rel="noopener noreferrer" style="background: #25D366; color: #fff; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;" target="_blank">
+<i class="ph ph-whatsapp-logo"></i> WhatsApp Desk
+</a>
+<div aria-label="Toggle navigation" class="hamburger-menu" id="hamburgerMenu" role="button" tabindex="0">
+<span></span>
+<span></span>
+<span></span>
+</div>
+</div>
 </div>
 </header>
 <!-- Hero Section -->
@@ -836,6 +848,6 @@ body { background: var(--bg-dark); color: var(--text-main); font-family: var(--f
 <svg aria-hidden="true" fill="currentColor" height="24" viewbox="0 0 24 24" width="24"><path d="M20.01 15.38c-1.23 0-2.42-.2-3.53-.56a.977.977 0 0 0-1.01.24l-1.57 1.97c-2.83-1.35-5.48-3.9-6.89-6.83l1.95-1.66c.27-.28.35-.67.24-1.02-.37-1.11-.56-2.3-.56-3.53 0-.54-.45-.99-.99-.99H4.19C3.65 3 3 3.24 3 3.99 3 13.28 10.73 21 20.01 21c.71 0 .99-.63.99-1.18v-3.45c0-.54-.45-.99-.99-.99"></path></svg>
 </a>
 </div>
-<script defer="" src="/app.min.js?v=20261127_v1"></script>
+<script defer="" src="/app.min.js?v=20261130_ui1"></script>
 </body>
 </html>

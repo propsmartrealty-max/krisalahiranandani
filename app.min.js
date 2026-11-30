@@ -242,8 +242,8 @@ navbar.classList.toggle('scrolled', isScrolled);
 }
 const revealElements = document.querySelectorAll('.reveal, .scroll-reveal');
 const revealOptions = {
-threshold: 0.1,
-rootMargin: "0px 0px -50px 0px"
+threshold: 0.01,
+rootMargin: "120px 0px 80px 0px"
 };
 const revealObserver = new IntersectionObserver((entries, observer) => {
 entries.forEach(entry => {
@@ -1748,7 +1748,7 @@ price: '₹82.99 Lakh*',
 config: '2, 3, 4 BHK & Sky Duplexes (765 – 1,600 sq.ft)',
 rera: 'PR1260002500600',
 img: '/public/imported/the_colosseum_grand_facade_hq.webp',
- alt: 'Low-angle twilight view of sculpted stone coffered portico and Corinthian columns — Codename Colosseum Phase 4',
+alt: 'Low-angle twilight view of sculpted stone coffered portico and Corinthian columns — Codename Colosseum Phase 4',
 desc: 'Monumental B+G+27 classical Roman-inspired residences featuring grand Corinthian columns, private viewing sundecks, and exclusive pre-launch allotment benefits.',
 url: '/colosseum'
 },
@@ -1760,7 +1760,7 @@ price: '₹2.10 Crore*',
 config: '3 & 4 BHK Luxury & Duplex Mansions',
 rera: 'PR1260002600818',
 img: '/public/imported/everlyn_penthouse_terrace_hq.webp',
- alt: 'Four arched-crown Sector Icon towers glowing at sunset beside curved boulevard — Sector Icon',
+alt: 'Four arched-crown Sector Icon towers glowing at sunset beside curved boulevard — Sector Icon',
 desc: 'The pinnacle of luxury in North Hinjawadi. Soaring 18-ft ceilings, imported Italian statuario marble, bespoke private elevator foyers, and 52 curated lifestyle amenities.',
 url: '/icon'
 },
@@ -1772,7 +1772,7 @@ price: '₹79.00 Lakh*',
 config: '2 & 3 BHK Luxury Residences',
 rera: 'PR1260002502438',
 img: '/public/imported/everlyn_clubhouse_grand_pool_hq.webp',
- alt: 'Porte-cochere drop-off portico with crystal chandelier, Tuscan columns, and valet lane — Sector Arcadia',
+alt: 'Porte-cochere drop-off portico with crystal chandelier, Tuscan columns, and valet lane — Sector Arcadia',
 desc: 'Classical Greco-Roman towers with manicured podium gardens, private sundecks, wellness clubhouses, and seamless 15-minute connectivity to Hinjewadi Phase 1 IT hub.',
 url: '/arcadia'
 },
@@ -1784,7 +1784,7 @@ price: '₹3.75 Crore*',
 config: '5,000 Sq.Ft. Villa Plots & 98 Villas',
 rera: 'Sanctioned Master Enclave',
 img: '/public/imported/della_equestrian_championship_track_hq.webp',
- alt: 'Della Townships narrative card beside stone stairway and twilight glamping villa tents — Della Resort District',
+alt: 'Della Townships narrative card beside stone stairway and twilight glamping villa tents — Della Resort District',
 desc: "India's first 8-acre private equestrian racecourse & polo arena within a residential township, paired with Della's 5-star resort hospitality, 98 Private Luxury Villas & 5,000 sq.ft. freehold villa plots.",
 url: '/della'
 }
