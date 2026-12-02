@@ -383,7 +383,7 @@ export async function onRequest(context) {
  else if (slug.includes('vs-kolte')) dest = '/compare/vs-kolte-patil-life-republic';
  else if (slug.includes('vs-vtp')) dest = '/compare/vs-vtp-earth-one';
  else if (slug.includes('vs-') || slug.includes('compare')) dest = '/compare';
- else if (slug.includes('niranjan') || slug === 'hiranandani-pune' || slug === 'hiranandani-township-pune' || slug.includes('communities-pune') || slug.includes('group-pune')) dest = '/hiranandani-pune';
+ else if (slug.includes('niranjan') || slug.includes('hiranandani-pune') || slug.includes('hiranandani-township-pune') || slug.includes('hiranandani-hinjewadi-official') || slug.includes('upcoming-projects-pune') || slug.includes('communities-pune') || slug.includes('group-pune')) dest = '/hiranandani-pune';
  return Response.redirect(`https://krisalahiranandanitownships.com${dest}`, 301);
  }
  }
