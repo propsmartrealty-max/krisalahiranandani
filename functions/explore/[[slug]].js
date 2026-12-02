@@ -1176,13 +1176,13 @@ function buildPageIntelligence(slug, rawUrl, cf = {}) {
  "name": `Krisala Hiranandani ${unit.name}`,
  "description": metaDescription,
  "image": "https://krisalahiranandanitownships.com/public/everlyn/hero/hero_main_hq.webp",
- "hasMap": "https://maps.google.com/?q=18.5913,73.7389",
+ "hasMap": "https://www.google.com/maps/place/Krisala+x+Hiranandani+Township/@18.6359713,73.6652405,879m/data=!3m2!1e3!4b1!4m6!3m5!1s0xa5be0e4996117827:0xfe06dff2608c0862!8m2!3d18.6359713!4d73.6678154!16s%2Fg%2F11y8sq459c",
  "sameAs": [
  "https://maharera.maharashtra.gov.in/",
  "https://en.wikipedia.org/wiki/Hiranandani_Group",
  "https://en.wikipedia.org/wiki/Hinjawadi",
- "https://maps.google.com/?q=18.5913,73.7389",
- "https://www.openstreetmap.org/#map=16/18.5913/73.7389"
+ "https://maps.google.com/?q=18.6359713,73.6678154",
+ "https://www.openstreetmap.org/#map=16/18.6359713/73.6678154"
  ],
  "speakable": {
  "@type": "SpeakableSpecification",
@@ -1250,7 +1250,7 @@ function buildPageIntelligence(slug, rawUrl, cf = {}) {
  "telephone": "+917744009295",
  "url": "https://krisalahiranandanitownships.com/",
  "priceRange": "₹79L - ₹5Cr+",
- "hasMap": "https://maps.google.com/?q=18.5913,73.7389",
+ "hasMap": "https://www.google.com/maps/place/Krisala+x+Hiranandani+Township/@18.6359713,73.6652405,879m/data=!3m2!1e3!4b1!4m6!3m5!1s0xa5be0e4996117827:0xfe06dff2608c0862!8m2!3d18.6359713!4d73.6678154!16s%2Fg%2F11y8sq459c",
  "areaServed": ["Hinjewadi", "Mahalunge", "Baner", "Wakad", "Bavdhan", "Hadapsar", "Pune", "PMRDA"],
  "openingHoursSpecification": {
  "@type": "OpeningHoursSpecification",
@@ -1268,15 +1268,15 @@ function buildPageIntelligence(slug, rawUrl, cf = {}) {
  },
  "geo": {
  "@type": "GeoCoordinates",
- "latitude": "18.5913",
- "longitude": "73.7389"
+ "latitude": "18.6359713",
+ "longitude": "73.6678154"
  },
  "sameAs": [
  "https://maharera.maharashtra.gov.in/",
  "https://en.wikipedia.org/wiki/Hiranandani_Group",
  "https://en.wikipedia.org/wiki/Hinjawadi",
- "https://maps.google.com/?q=18.5913,73.7389",
- "https://www.openstreetmap.org/#map=16/18.5913/73.7389"
+ "https://maps.google.com/?q=18.6359713,73.6678154",
+ "https://www.openstreetmap.org/#map=16/18.6359713/73.6678154"
  ]
  },
  {
@@ -1296,7 +1296,7 @@ function buildPageIntelligence(slug, rawUrl, cf = {}) {
  "description": "105-acre neoclassical integrated equestrian township in North Hinjewadi, Pune West.",
  "url": "https://krisalahiranandanitownships.com/",
  "telephone": "+917744009295",
- "hasMap": "https://maps.google.com/?q=18.5913,73.7389",
+ "hasMap": "https://www.google.com/maps/place/Krisala+x+Hiranandani+Township/@18.6359713,73.6652405,879m/data=!3m2!1e3!4b1!4m6!3m5!1s0xa5be0e4996117827:0xfe06dff2608c0862!8m2!3d18.6359713!4d73.6678154!16s%2Fg%2F11y8sq459c",
  "sameAs": [
  "https://maharera.maharashtra.gov.in/",
  "https://en.wikipedia.org/wiki/Hiranandani_Group",
@@ -1306,13 +1306,13 @@ function buildPageIntelligence(slug, rawUrl, cf = {}) {
  "https://houseofhiranandani.com/",
  "https://www.hiranandanicommunities.com/",
  "https://en.wikipedia.org/wiki/Hinjawadi",
- "https://maps.google.com/?q=18.5913,73.7389",
- "https://www.openstreetmap.org/#map=16/18.5913/73.7389"
+ "https://maps.google.com/?q=18.6359713,73.6678154",
+ "https://www.openstreetmap.org/#map=16/18.6359713/73.6678154"
  ],
  "geo": {
  "@type": "GeoCoordinates",
- "latitude": "18.5913",
- "longitude": "73.7389"
+ "latitude": "18.6359713",
+ "longitude": "73.6678154"
  },
  "address": {
  "@type": "PostalAddress",
