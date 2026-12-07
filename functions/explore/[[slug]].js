@@ -1205,7 +1205,7 @@ function buildPageIntelligence(slug, rawUrl, cf = {}) {
  "itemCondition": "https://schema.org/NewCondition",
  "seller": {
  "@type": "RealEstateAgent",
- "name": "Propsmart Realty - Krisala Hiranandani Experience Desk",
+ "name": "Krisala Hiranandani Experience Desk",
  "telephone": "+917744009295",
  "url": "https://krisalahiranandanitownships.com/"
  }
@@ -1246,7 +1246,7 @@ function buildPageIntelligence(slug, rawUrl, cf = {}) {
  {
  "@type": "RealEstateAgent",
  "@id": "https://krisalahiranandanitownships.com/#agent",
- "name": "Propsmart Realty - Krisala Hiranandani Experience Desk",
+ "name": "Krisala Hiranandani Experience Desk",
  "telephone": "+917744009295",
  "url": "https://krisalahiranandanitownships.com/",
  "priceRange": "₹79L - ₹5Cr+",

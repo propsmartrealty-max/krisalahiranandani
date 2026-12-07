@@ -146,7 +146,7 @@
     "/contact": {
       "get": {
         "summary": "Authorised Sales Booking & Enquiry Desk",
-        "description": "Propsmart Realty (MahaRERA A031262401295) booking advisory, zero brokerage details, and site visit scheduling.",
+        "description": "Authorised Channel Partner (MahaRERA A031262401295) booking advisory, zero brokerage details, and site visit scheduling.",
         "responses": { "200": { "description": "Contact desk HTML" } }
       }
     }
