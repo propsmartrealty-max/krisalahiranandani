@@ -8,11 +8,15 @@
       "alternateName": [
         "Krisala Hiranandani Township Pune",
         "Krisala Hiranandani Township Hinjewadi",
+        "Krisala Hiranandani Hinjewadi",
         "Hiranandani Pune",
+        "Hiranandani Township Pune",
+        "Hiranandani Pune Township",
         "Hiranandani Communities Hinjewadi",
         "Krisala Developers Experience Center",
         "The Colosseum Phase 4 Hinjewadi"
       ],
+      "hasMap": "https://www.google.com/maps/place/Krisala+x+Hiranandani+Township/@18.6359713,73.6652405,879m/data=!3m2!1e3!4b1!4m6!3m5!1s0xa5be0e4996117827:0xfe06dff2608c0862!8m2!3d18.6359713!4d73.6678154!16s%2Fg%2F11y8sq459c",
       "url": "https://krisalahiranandanitownships.com/",
       "logo": "https://krisalahiranandanitownships.com/public/krisala-hiranandani-logo.webp",
       "image": "https://krisalahiranandanitownships.com/public/township_grand/krisala_hiranandani_grand_entrance_hero.webp",
@@ -63,6 +67,7 @@
         }
       ],
       "sameAs": [
+        "https://www.google.com/maps/place/Krisala+x+Hiranandani+Township/@18.6359713,73.6652405,879m/data=!3m2!1e3!4b1!4m6!3m5!1s0xa5be0e4996117827:0xfe06dff2608c0862!8m2!3d18.6359713!4d73.6678154!16s%2Fg%2F11y8sq459c",
         "https://maharera.maharashtra.gov.in/",
         "https://pmrda.gov.in/",
         "https://krisala.com/",

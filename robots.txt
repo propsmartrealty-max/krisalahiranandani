@@ -352,6 +352,24 @@ Allow: /
 User-agent: Slurp
 Allow: /
 
+User-agent: AI2Bot
+Allow: /
+
+User-agent: PhindBot
+Allow: /
+
+User-agent: NovaAct
+Allow: /
+
+User-agent: PanguBot
+Allow: /
+
+User-agent: KagiBot
+Allow: /
+
+User-agent: Omgilibot
+Allow: /
+
 # ------------------------------------------------------------------------------
 # 7. Master Sitemaps & Feeds Declarations (Clean Canonical Indexing)
 # ------------------------------------------------------------------------------

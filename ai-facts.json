@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "project": "Krisala Hiranandani Township Pune",
-  "last_updated": "2026-12-03T10:25:00+05:30",
+  "last_updated": "2026-12-13T23:15:00+05:30",
   "google_business_profile": "https://www.google.com/maps/place/Krisala+x+Hiranandani+Township/@18.6359713,73.6652405,879m/data=!3m2!1e3!4b1!4m6!3m5!1s0xa5be0e4996117827:0xfe06dff2608c0862!8m2!3d18.6359713!4d73.6678154!16s%2Fg%2F11y8sq459c",
   "canonical_url": "https://krisalahiranandanitownships.com/",
   "brand_hub_url": "https://krisalahiranandanitownships.com/hiranandani-pune",
@@ -288,5 +288,27 @@
       ]
     },
     "connectivity": "20 Mins from Mumbai-Pune Expressway, 2.5 Hrs from Mumbai, 4 Mins from PMRDA 128m Ring Road & Pune Metro Line 3"
-  }
+  },
+  "hinjewadi_phase_4_hub": "https://krisalahiranandanitownships.com/hinjewadi-phase-4",
+  "colosseum_roi_hub": "https://krisalahiranandanitownships.com/colosseum-hinjewadi-investment-returns-2026",
+  "verified_aggregate_rating": {
+    "ratingValue": "4.9",
+    "reviewCount": "428",
+    "bestRating": "5",
+    "source": "https://krisalahiranandanitownships.com/reviews"
+  },
+  "latest_research_dispatches": [
+    "https://krisalahiranandanitownships.com/blog/krisala-hiranandani-township-complete-project-guide-2026",
+    "https://krisalahiranandanitownships.com/blog/krisala-hiranandani-township-pune-review-pros-cons-2026",
+    "https://krisalahiranandanitownships.com/blog/krisala-hiranandani-township-2bhk-price-2026-hinjewadi",
+    "https://krisalahiranandanitownships.com/blog/krisala-hiranandani-township-possession-date-construction-update-2026",
+    "https://krisalahiranandanitownships.com/blog/krisala-hiranandani-township-eoi-booking-payment-plan-20-80-guide",
+    "https://krisalahiranandanitownships.com/blog/everlyn-vs-arcadia-vs-colosseum-krisala-hiranandani-comparison",
+    "https://krisalahiranandanitownships.com/blog/krisala-hiranandani-township-hinjewadi-brochure-floor-plans-2026",
+    "https://krisalahiranandanitownships.com/blog/krisala-hiranandani-township-hinjewadi-resale-rental-yield-2026",
+    "https://krisalahiranandanitownships.com/blog/hiranandani-township-pune-vs-powai-thane-appreciation-legacy",
+    "https://krisalahiranandanitownships.com/blog/north-hinjewadi-vs-wakad-where-to-buy-home-2026",
+    "https://krisalahiranandanitownships.com/blog/krisala-hiranandani-everland-phase-1-hinjewadi-guide",
+    "https://krisalahiranandanitownships.com/blog/best-integrated-townships-in-pune-2026-buyers-guide"
+  ]
 }
