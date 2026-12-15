@@ -864,6 +864,46 @@ export async function onRequest(context) {
  newHeaders.delete('x-powered-by');
  newHeaders.delete('server');
 
+ const contentType = (newHeaders.get('content-type') || response.headers.get('content-type') || '').toLowerCase();
+ const isHtmlContent = isHtmlRoute || contentType.includes('text/html');
+
+ // Always emit Vary: Accept on HTML routes so CDN caches separate text/html and text/markdown cleanly
+ if (isHtmlContent) {
+ const existingVary = newHeaders.get('Vary') || '';
+ const varyParts = existingVary.split(',').map(s => s.trim()).filter(Boolean);
+ if (!varyParts.some(v => v.toLowerCase() === 'accept')) {
+ varyParts.push('Accept');
+ }
+ newHeaders.set('Vary', varyParts.join(', '));
+ }
+
+ // Markdown for Agents: Content Negotiation (Accept: text/markdown)
+ if (isHtmlContent && response.status === 200 && (request.method === 'GET' || request.method === 'HEAD') && wantsMarkdown(request)) {
+ const cleanCanonicalPath = path === '/' ? '/' : path.replace(/\.html$/, '');
+ const canonicalUrl = `https://krisalahiranandanitownships.com${cleanCanonicalPath}`;
+ newHeaders.set('Content-Type', 'text/markdown; charset=utf-8');
+ newHeaders.set('X-Content-Negotiation', 'markdown-for-agents');
+ newHeaders.set('Access-Control-Allow-Origin', '*');
+ newHeaders.set('Cross-Origin-Resource-Policy', 'cross-origin');
+ newHeaders.delete('Content-Length');
+ newHeaders.delete('Content-Encoding');
+
+ if (request.method === 'HEAD') {
+ return new Response(null, { status: 200, statusText: 'OK', headers: newHeaders });
+ }
+
+ const rawHtml = await response.text();
+ const markdown = htmlToMarkdown(rawHtml, canonicalUrl);
+ const approxTokens = Math.max(1, Math.ceil(markdown.length / 4));
+ newHeaders.set('X-Markdown-Tokens', String(approxTokens));
+
+ return new Response(markdown, {
+ status: 200,
+ statusText: 'OK',
+ headers: newHeaders
+ });
+ }
+
  // Cryptographic Edge Lead Verification Cookie (human browsers only — never emitted to crawlers)
  if (!isWhitelistedBot && request.method === 'GET' && isHtmlRoute) {
  const edgeSecToken = btoa(`kxh:${Date.now()}:${request.cf?.colo || 'edge'}`);
@@ -881,10 +921,138 @@ export async function onRequest(context) {
  return modifiedResponse;
  }
 
- const contentType = (newHeaders.get('content-type') || response.headers.get('content-type') || '').toLowerCase();
- if (isHtmlRoute || contentType.includes('text/html')) {
+ if (isHtmlContent) {
  return applyEdgeHtmlRewriter(modifiedResponse, url, isWhitelistedBot, request);
  }
 
  return modifiedResponse;
+}
+
+/**
+ * Determine whether client explicitly requests Markdown via Accept header.
+ */
+function wantsMarkdown(request) {
+ const accept = (request.headers.get('accept') || '').toLowerCase();
+ if (!accept || !accept.includes('text/markdown')) return false;
+ // Respect explicit q=0 rejection
+ if (/text\/markdown\s*;\s*q=0(?:\.0+)?(?:\s*,|\s*$)/.test(accept)) return false;
+ return true;
+}
+
+/**
+ * Decode common HTML entities cleanly for agent-readable Markdown.
+ */
+function decodeHtmlEntities(str) {
+ if (!str) return '';
+ return str
+ .replace(/&nbsp;/gi, ' ')
+ .replace(/&amp;/gi, '&')
+ .replace(/&lt;/gi, '<')
+ .replace(/&gt;/gi, '>')
+ .replace(/&quot;/gi, '"')
+ .replace(/&#39;|&apos;/gi, "'")
+ .replace(/&rsquo;|&lsquo;/gi, "'")
+ .replace(/&rdquo;|&ldquo;/gi, '"')
+ .replace(/&ndash;/gi, '–')
+ .replace(/&mdash;/gi, '—')
+ .replace(/&bull;/gi, '•')
+ .replace(/&rsaquo;/gi, '›')
+ .replace(/&rarr;/gi, '→')
+ .replace(/&middot;/gi, '·')
+ .replace(/&#x20b9;|&#8377;/gi, '₹')
+ .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+ .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCharCode(parseInt(h, 16)));
+}
+
+/**
+ * Convert HTML document into clean, structured Markdown for AI Agents.
+ */
+function htmlToMarkdown(rawHtml, canonicalUrl) {
+ const origin = 'https://krisalahiranandanitownships.com';
+ const titleMatch = rawHtml.match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+ const descMatch = rawHtml.match(/<meta[^>]*name=["']description["'][^>]*content=["']([^"']*)["']/i)
+ || rawHtml.match(/<meta[^>]*content=["']([^"']*)["'][^>]*name=["']description["']/i);
+
+ const title = decodeHtmlEntities((titleMatch ? titleMatch[1] : 'Krisala Hiranandani Township').replace(/\s+/g, ' ').trim());
+ const description = decodeHtmlEntities((descMatch ? descMatch[1] : '').replace(/\s+/g, ' ').trim());
+
+ // Prefer <main> if substantial, otherwise <body>
+ let body = rawHtml;
+ const mainMatch = rawHtml.match(/<main\b[^>]*>([\s\S]*?)<\/main>/i);
+ const bodyMatch = rawHtml.match(/<body\b[^>]*>([\s\S]*?)<\/body>/i);
+ if (mainMatch && mainMatch[1].replace(/<[^>]+>/g, ' ').trim().split(/\s+/).length >= 80) {
+ body = mainMatch[1];
+ } else if (bodyMatch) {
+ body = bodyMatch[1];
+ }
+
+ // Strip non-content boilerplate (scripts, styles, navbars, footers, SVGs, iframes, modals)
+ body = body
+ .replace(/<(script|style|noscript|svg|template|iframe)\b[^>]*>[\s\S]*?<\/\1>/gi, '')
+ .replace(/<!--[\s\S]*?-->/g, '')
+ .replace(/<nav\b[^>]*>[\s\S]*?<\/nav>/gi, '')
+ .replace(/<header\b[^>]*class=["'][^"']*navbar[^"']*["'][^>]*>[\s\S]*?<\/header>/gi, '')
+ .replace(/<footer\b[^>]*class=["'][^"']*(?:site-footer|footer)[^"']*["'][^>]*>[\s\S]*?<\/footer>/gi, '')
+ .replace(/<button\b[^>]*>[\s\S]*?<\/button>/gi, '');
+
+ // Convert tables to clean GFM tables
+ body = body.replace(/<table\b[^>]*>([\s\S]*?)<\/table>/gi, (_, tableInner) => {
+ const rows = [];
+ const trMatches = tableInner.match(/<tr\b[^>]*>[\s\S]*?<\/tr>/gi) || [];
+ for (const tr of trMatches) {
+ const cells = [];
+ const cellMatches = tr.match(/<(th|td)\b[^>]*>[\s\S]*?<\/\1>/gi) || [];
+ for (const cell of cellMatches) {
+ const txt = decodeHtmlEntities(cell.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()).replace(/\|/g, '\\|');
+ cells.push(txt);
+ }
+ if (cells.length) rows.push(cells);
+ }
+ if (!rows.length) return '';
+ const colCount = Math.max(...rows.map(r => r.length));
+ const norm = rows.map(r => {
+ while (r.length < colCount) r.push('');
+ return `| ${r.join(' | ')} |`;
+ });
+ const sep = `| ${Array(colCount).fill('---').join(' | ')} |`;
+ return `\n\n${norm[0]}\n${sep}\n${norm.slice(1).join('\n')}\n\n`;
+ });
+
+ // Convert headings, links, formatting, lists, and block elements
+ body = body
+ .replace(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi, (_, t) => `\n\n# ${t.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()}\n\n`)
+ .replace(/<h2\b[^>]*>([\s\S]*?)<\/h2>/gi, (_, t) => `\n\n## ${t.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()}\n\n`)
+ .replace(/<h3\b[^>]*>([\s\S]*?)<\/h3>/gi, (_, t) => `\n\n### ${t.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()}\n\n`)
+ .replace(/<h4\b[^>]*>([\s\S]*?)<\/h4>/gi, (_, t) => `\n\n#### ${t.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()}\n\n`)
+ .replace(/<a\b[^>]*href=["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi, (_, href, txt) => {
+ const label = txt.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+ if (!label) return '';
+ if (href.startsWith('#') || href.startsWith('javascript:')) return label;
+ const absHref = href.startsWith('/') ? `${origin}${href}` : href;
+ return `[${label}](${absHref})`;
+ })
+ .replace(/<(strong|b)\b[^>]*>([\s\S]*?)<\/\1>/gi, (_, __, t) => `**${t.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()}**`)
+ .replace(/<(em|i)\b[^>]*>([\s\S]*?)<\/\1>/gi, (_, __, t) => `*${t.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()}*`)
+ .replace(/<li\b[^>]*>([\s\S]*?)<\/li>/gi, (_, t) => `\n- ${t.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim()}`)
+ .replace(/<br\s*\/?>/gi, '\n')
+ .replace(/<\/(p|div|section|article|blockquote|ul|ol|header|footer|summary|details)>/gi, '\n\n')
+ .replace(/<[^>]+>/g, ' ');
+
+ body = decodeHtmlEntities(body)
+ .replace(/[ \t]+\n/g, '\n')
+ .replace(/\n[ \t]+/g, '\n')
+ .replace(/[ \t]{2,}/g, ' ')
+ .replace(/\n{3,}/g, '\n\n')
+ .trim();
+
+ const fm = [
+ '---',
+ `title: "${title.replace(/"/g, '\\"')}"`,
+ description ? `description: "${description.replace(/"/g, '\\"')}"` : null,
+ `url: ${canonicalUrl}`,
+ '---',
+ ''
+ ].filter(Boolean).join('\n');
+
+ return `${fm}\n${body}\n`;
 }
