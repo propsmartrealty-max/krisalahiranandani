@@ -796,6 +796,7 @@ export async function onRequest(context) {
  '<https://pubsubhubbub.appspot.com/>; rel="hub"',
  '</llms.txt>; rel="alternate"; type="text/markdown"',
  '</llms-full.txt>; rel="alternate"; type="text/markdown"',
+ '</.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"',
  '</ai-facts.json>; rel="alternate"; type="application/json"',
  '</citations.jsonld>; rel="alternate"; type="application/ld+json"',
  '</sitemap-index.xml>; rel="sitemap"',
@@ -809,6 +810,11 @@ export async function onRequest(context) {
  }
 
  // Unrestricted Cross-Origin access for XML Sitemaps, XSL stylesheets, JSON data, AI manifests, and Feeds
+ if (path === '/.well-known/api-catalog') {
+ newHeaders.set('Content-Type', 'application/linkset+json; charset=utf-8');
+ newHeaders.set('Access-Control-Allow-Origin', '*');
+ newHeaders.set('Cross-Origin-Resource-Policy', 'cross-origin');
+ }
  if (path.endsWith('.xml') || path.endsWith('.xsl') || path.endsWith('.txt') || path.endsWith('.json') || path.endsWith('.jsonld') || path.endsWith('.geojson') || path.endsWith('.kml')) {
  newHeaders.set('Access-Control-Allow-Origin', '*');
  newHeaders.set('Cross-Origin-Resource-Policy', 'cross-origin');

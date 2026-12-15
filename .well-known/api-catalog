@@ -1,0 +1,34 @@
+{
+  "linkset": [
+    {
+      "anchor": "https://krisalahiranandanitownships.com/ai-facts.json",
+      "service-desc": [
+        {
+          "href": "https://krisalahiranandanitownships.com/.well-known/openapi.json",
+          "type": "application/openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://krisalahiranandanitownships.com/llms-full.txt",
+          "type": "text/markdown"
+        }
+      ]
+    },
+    {
+      "anchor": "https://krisalahiranandanitownships.com/api/lead",
+      "service-desc": [
+        {
+          "href": "https://krisalahiranandanitownships.com/.well-known/openapi.json",
+          "type": "application/openapi+json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://krisalahiranandanitownships.com/llms.txt",
+          "type": "text/markdown"
+        }
+      ]
+    }
+  ]
+}
