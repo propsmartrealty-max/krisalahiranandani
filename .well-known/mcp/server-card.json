@@ -1,0 +1,52 @@
+{
+  "serverInfo": {
+    "name": "krisala-hiranandani-township-mcp",
+    "version": "1.0.0",
+    "title": "Krisala Hiranandani Township MCP Server",
+    "description": "Official MCP server for Krisala Hiranandani Township, North Hinjewadi, Pune — verified 2026 pricing, floor plans, MahaRERA numbers, connectivity & EMI."
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://krisalahiranandanitownships.com/mcp"
+  },
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    },
+    "resources": {
+      "subscribe": false,
+      "listChanged": false
+    },
+    "prompts": {
+      "listChanged": false
+    }
+  },
+  "tools": [
+    {
+      "name": "get_township_facts",
+      "description": "Get verified 2026 pricing, MahaRERA IDs, possession dates, and location details for Krisala Hiranandani Township Pune."
+    },
+    {
+      "name": "calculate_emi",
+      "description": "Estimate monthly EMI given property price, down payment percent, interest rate, and tenure."
+    }
+  ],
+  "resources": [
+    {
+      "uri": "https://krisalahiranandanitownships.com/ai-facts.json",
+      "name": "Verified Township Facts JSON",
+      "mimeType": "application/json"
+    },
+    {
+      "uri": "https://krisalahiranandanitownships.com/llms-full.txt",
+      "name": "Complete Township Knowledge Base",
+      "mimeType": "text/markdown"
+    }
+  ],
+  "prompts": [
+    {
+      "name": "compare_configurations",
+      "description": "Compare 2 BHK, 3 BHK, 4 BHK Sky Duplexes, and Della Villa Plots at Krisala Hiranandani Township Hinjewadi."
+    }
+  ]
+}
