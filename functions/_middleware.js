@@ -815,6 +815,11 @@ export async function onRequest(context) {
  newHeaders.set('Access-Control-Allow-Origin', '*');
  newHeaders.set('Cross-Origin-Resource-Policy', 'cross-origin');
  }
+ if (path === '/.well-known/http-message-signatures-directory') {
+ newHeaders.set('Content-Type', 'application/http-message-signatures-directory+json; charset=utf-8');
+ newHeaders.set('Access-Control-Allow-Origin', '*');
+ newHeaders.set('Cross-Origin-Resource-Policy', 'cross-origin');
+ }
  if (path.endsWith('.xml') || path.endsWith('.xsl') || path.endsWith('.txt') || path.endsWith('.json') || path.endsWith('.jsonld') || path.endsWith('.geojson') || path.endsWith('.kml')) {
  newHeaders.set('Access-Control-Allow-Origin', '*');
  newHeaders.set('Cross-Origin-Resource-Policy', 'cross-origin');
