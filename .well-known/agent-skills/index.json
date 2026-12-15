@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
+  "skills": [
+    {
+      "name": "township-facts-and-pricing",
+      "type": "skill-md",
+      "description": "Retrieve verified 2026 pricing, configurations, carpet areas, MahaRERA registrations, and EMI calculations for Krisala Hiranandani Township, North Hinjewadi, Pune.",
+      "url": "https://krisalahiranandanitownships.com/.well-known/agent-skills/township-facts-and-pricing/SKILL.md",
+      "digest": "sha256:e1df08f69fb25aaf211ad1d571740e32bf0db6c4daddacbf90e0be35e86510df"
+    },
+    {
+      "name": "site-visit-and-lead-enquiry",
+      "type": "skill-md",
+      "description": "Schedule a guided site visit, sample flat walkthrough, or request an official brochure and cost sheet for Krisala Hiranandani Township Pune.",
+      "url": "https://krisalahiranandanitownships.com/.well-known/agent-skills/site-visit-and-lead-enquiry/SKILL.md",
+      "digest": "sha256:6647b05c9d39bf0ca3f283df14386cea7739668e4e5feb4f8a35d6dd8398aabd"
+    }
+  ]
+}

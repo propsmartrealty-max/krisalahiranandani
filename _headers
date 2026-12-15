@@ -423,6 +423,20 @@
   Cross-Origin-Resource-Policy: cross-origin
   Cache-Control: public, max-age=3600
   X-Robots-Tag: index, follow
+
+/.well-known/agent-skills/*
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cross-Origin-Resource-Policy: cross-origin
+  Cache-Control: public, max-age=3600
+  X-Robots-Tag: index, follow
+
+/.well-known/agent-skills/index.json
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cross-Origin-Resource-Policy: cross-origin
+  Cache-Control: public, max-age=3600
+  X-Robots-Tag: index, follow
   Cross-Origin-Resource-Policy: cross-origin
   Cache-Control: public, max-age=3600
   Cache-Tag: kxh-ai, kxh-facts
