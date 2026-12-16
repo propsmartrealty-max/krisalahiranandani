@@ -8,7 +8,10 @@
 # 1. Global Baseline Crawl Directives
 # ------------------------------------------------------------------------------
 User-agent: *
+Content-Signal: ai-train=yes, search=yes, ai-input=yes
 Allow: /
+Allow: /.well-known/
+Allow: /.well-known/agent-skills/
 Allow: /public/
 Allow: /public/pr/
 Allow: /style.css
