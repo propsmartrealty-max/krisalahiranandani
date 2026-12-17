@@ -91,28 +91,43 @@ AI_AND_FEED_URLS = [
     f"{BASE_URL}/rss.xml",
     f"{BASE_URL}/atom.xml",
     f"{BASE_URL}/feed.json",
+    f"{BASE_URL}/.well-known/api-catalog",
+    f"{BASE_URL}/.well-known/mcp/server-card.json",
+    f"{BASE_URL}/.well-known/agent-skills/index.json",
+    f"{BASE_URL}/.well-known/acp.json",
+    f"{BASE_URL}/.well-known/http-message-signatures-directory",
 ]
 
 CORE_PILLAR_PATHS = {
     "/",
     "/hiranandani-pune",
+    "/hinjewadi-phase-4",
+    "/north-hinjewadi",
     "/della-racecourse",
     "/della",
     "/racecourse",
     "/colosseum",
+    "/colosseum-hinjewadi-investment-returns-2026",
     "/arcadia",
     "/icon",
     "/everlyn",
     "/pricing",
     "/hiranandani-price-list-2026",
+    "/hiranandani-emi-calculator",
+    "/pune-stamp-duty-registration-calculator",
     "/floor-plans",
     "/masterplan",
     "/amenities",
     "/connectivity",
+    "/pune-metro-line-3-stations-route-map",
+    "/pmrda-ring-road-villages-map",
+    "/maharera-project-verification-guide",
     "/site-address",
+    "/gallery",
     "/reviews",
     "/construction-status",
     "/pune-real-estate",
+    "/pune-property-rates-2026",
     "/hinjewadi-real-estate",
     "/explore",
     "/explore/hiranandani-marunji",
@@ -715,9 +730,29 @@ class EnterpriseGoogleIndexingOrchestrator:
 
             print(f"  Dispatching {len(batch_items)} URLs via GCP Project [{pid}] ({worker.email})...")
             try:
-                res = requests.post(BATCH_ENDPOINT, headers=headers, data=payload, timeout=40)
-                if res.status_code != 200:
-                    print(f"  [ERR] Batch HTTP {res.status_code}: {res.text[:200]}")
+                res = None
+                for attempt in range(3):
+                    res = requests.post(BATCH_ENDPOINT, headers=headers, data=payload, timeout=40)
+                    if res.status_code == 200:
+                        break
+                    if res.status_code == 401 and attempt < 2:
+                        worker.token = None
+                        worker.token_expiry = 0
+                        refreshed = worker.get_token()
+                        if refreshed:
+                            headers["Authorization"] = f"Bearer {refreshed}"
+                            time.sleep(1)
+                            continue
+                    if res.status_code in (429, 500, 502, 503) and attempt < 2:
+                        backoff = 2 ** (attempt + 1)
+                        print(f"  [RETRY] Batch HTTP {res.status_code} — backing off {backoff}s (attempt {attempt + 1}/3)")
+                        time.sleep(backoff)
+                        continue
+                    break
+                if res is None or res.status_code != 200:
+                    code = res.status_code if res is not None else "NO_RESPONSE"
+                    body = res.text[:200] if res is not None else ""
+                    print(f"  [ERR] Batch HTTP {code}: {body}")
                     totals["errors"] += len(batch_items)
                     break
 
