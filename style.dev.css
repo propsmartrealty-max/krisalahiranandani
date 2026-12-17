@@ -6471,6 +6471,10 @@ body.menu-open {
     gap: 6px;
     white-space: nowrap;
 }
+main.blog-post-page {
+    padding-top: 96px;
+    padding-bottom: 48px;
+}
 .blog-post-page .article-main {
     padding-top: 96px;
     padding-bottom: 36px;
@@ -6493,6 +6497,8 @@ body.menu-open {
 .blog-post-page .article-container {
     max-width: 960px;
     margin: 0 auto;
+    padding-left: 20px;
+    padding-right: 20px;
 }
 .blog-post-page .article-header {
     margin-bottom: 24px;
@@ -6676,6 +6682,7 @@ body.menu-open {
     .della-ec-compact-card { padding: 20px 16px; }
     .della-ec-inner { padding: 0 16px; }
     .della-ec-kpi-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    main.blog-post-page { padding-top: 82px; padding-bottom: 36px; }
     .blog-post-page .article-main { padding-top: 82px; }
     .blog-post-page .footer-content { grid-template-columns: 1fr; gap: 24px; }
     .blog-post-page .nav-container { padding: 0 14px; }
