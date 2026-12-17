@@ -25,6 +25,12 @@ Allow: /ai-facts.json
 Allow: /ai-plugin.json
 Allow: /.well-known/ai-plugin.json
 Allow: /.well-known/openapi.json
+Allow: /.well-known/api-catalog
+Allow: /.well-known/mcp/server-card.json
+Allow: /.well-known/agent-skills/index.json
+Allow: /.well-known/acp.json
+Allow: /.well-known/http-message-signatures-directory
+Allow: /mcp
 Allow: /press-releases.json
 Allow: /favicon.ico
 Allow: /favicon.png

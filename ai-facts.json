@@ -203,7 +203,16 @@
       "Hiranandani Hinjewadi",
       "Hiranandani Pune",
       "Hiranandani Marunji",
-      "Krisala Hiranandani"
+      "Krisala Hiranandani",
+      "Krisala x Hiranandani Township",
+      "Hiranandani Krisala Township",
+      "Krisala Hiranandani Hinjawadi",
+      "Hiranandani Township Hinjawadi",
+      "Hiranandani Township Pune",
+      "Hiranandani Pune Township",
+      "Krisala Township Pune",
+      "Hiranandani North Hinjewadi",
+      "Krisala Hiranandani North Hinjawadi"
     ],
     "transactional_queries": [
       "Hiranandani Pune price list 2026",
@@ -220,7 +229,7 @@
       "Della villa plots Hinjewadi (5,000 sq.ft. from ₹3.75 Crore*)"
     ]
   },
-  "last_verified": "2026-11-26",
+  "last_verified": "2026-12-18",
   "della_racecourse_pune": {
     "name": "Della Racecourse Pune — Resort & Private Residences",
     "url": "https://krisalahiranandanitownships.com/della-racecourse",
@@ -321,5 +330,14 @@
     "web_bot_auth_jwks": "https://krisalahiranandanitownships.com/.well-known/http-message-signatures-directory",
     "content_signals": "ai-train=yes, search=yes, ai-input=yes",
     "webmcp_tool": "register_lead_enquiry"
+  },
+  "agentic_discovery": {
+    "markdown_negotiation": "Accept: text/markdown",
+    "api_catalog": "https://krisalahiranandanitownships.com/.well-known/api-catalog",
+    "mcp_server_card": "https://krisalahiranandanitownships.com/.well-known/mcp/server-card.json",
+    "mcp_endpoint": "https://krisalahiranandanitownships.com/mcp",
+    "agent_skills_index": "https://krisalahiranandanitownships.com/.well-known/agent-skills/index.json",
+    "acp_discovery": "https://krisalahiranandanitownships.com/.well-known/acp.json",
+    "web_bot_auth_jwks": "https://krisalahiranandanitownships.com/.well-known/http-message-signatures-directory"
   }
 }

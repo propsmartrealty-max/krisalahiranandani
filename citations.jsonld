@@ -14,7 +14,16 @@
         "Hiranandani Pune Township",
         "Hiranandani Communities Hinjewadi",
         "Krisala Developers Experience Center",
-        "The Colosseum Phase 4 Hinjewadi"
+        "The Colosseum Phase 4 Hinjewadi",
+        "Krisala x Hiranandani Township",
+        "Hiranandani Krisala Township",
+        "Krisala Hiranandani Hinjawadi",
+        "Hiranandani Township Hinjawadi",
+        "Hiranandani North Hinjewadi",
+        "Hiranandani North Hinjawadi",
+        "Krisala Township Pune",
+        "Krisala Hiranandani Everland",
+        "Krisala Hiranandani Everlyn"
       ],
       "hasMap": "https://www.google.com/maps/place/Krisala+x+Hiranandani+Township/@18.6359713,73.6652405,879m/data=!3m2!1e3!4b1!4m6!3m5!1s0xa5be0e4996117827:0xfe06dff2608c0862!8m2!3d18.6359713!4d73.6678154!16s%2Fg%2F11y8sq459c",
       "url": "https://krisalahiranandanitownships.com/",
@@ -86,7 +95,6 @@
         "https://www.wikidata.org/wiki/Q3524535",
         "https://en.wikipedia.org/wiki/Neoclassical_architecture"
       ],
-      "hasMap": "https://www.google.com/maps/place/Krisala+x+Hiranandani+Township/@18.6359713,73.6652405,879m/data=!3m2!1e3!4b1!4m6!3m5!1s0xa5be0e4996117827:0xfe06dff2608c0862!8m2!3d18.6359713!4d73.6678154!16s%2Fg%2F11y8sq459c",
       "parentOrganization": [
         {
           "@type": "Organization",
@@ -117,7 +125,16 @@
         "Sector Arcadia Hinjewadi",
         "Sector Icon Hinjewadi",
         "Sector Everlyn Hinjewadi",
-        "Della Villa Plots Hinjewadi"
+        "Della Villa Plots Hinjewadi",
+        "Krisala x Hiranandani Township",
+        "Hiranandani Krisala Township",
+        "Krisala Hiranandani Hinjawadi",
+        "Hiranandani Township Hinjawadi",
+        "Hiranandani North Hinjewadi",
+        "Hiranandani North Hinjawadi",
+        "Krisala Township Pune",
+        "Krisala Hiranandani Everland",
+        "Krisala Hiranandani Everlyn"
       ],
       "description": "105-Acre flagship integrated equestrian township in North Hinjewadi, Pune featuring Greco-Roman neoclassical architecture, 2, 3 & 4 BHK luxury residences, India's first 8-acre private racecourse, and Della luxury villa plots.",
       "url": "https://krisalahiranandanitownships.com/hiranandani-pune",
@@ -166,7 +183,14 @@
           "value": true
         }
       ],
-      "legalName": "Krisala Hiranandani Township Pune"
+      "legalName": "Krisala Hiranandani Township Pune",
+      "subjectOf": [
+        "https://krisalahiranandanitownships.com/llms.txt",
+        "https://krisalahiranandanitownships.com/llms-full.txt",
+        "https://krisalahiranandanitownships.com/ai-facts.json",
+        "https://krisalahiranandanitownships.com/.well-known/mcp/server-card.json",
+        "https://krisalahiranandanitownships.com/.well-known/acp.json"
+      ]
     }
   ]
 }
