@@ -516,7 +516,8 @@ function resolveCanonicalDestination(slug) {
  if (hasTok('nri', 'usd', 'aed', 'dubai', 'london', 'singapore')) return '/nri';
  // 5. High-authority local & Hiranandani Pune entities
  if (hasTok('marunji') && slug.includes('hiranandani')) return '/explore/hiranandani-marunji';
- if (slug.includes('dr-niranjan') || slug.includes('niranjan-hiranandani') || slug.includes('house-of-hiranandani') || slug.includes('communities-pune') || slug.includes('group-pune') || slug.includes('upcoming-projects-pune') || slug.includes('projects-in-pune') || slug.includes('hiranandani-pune') || slug.includes('hiranandani-hinjewadi') || slug.includes('hiranandani-township') || slug.includes('flats-in-pune')) return '/hiranandani-pune';
+ if (slug.includes('dr-niranjan') || slug.includes('niranjan-hiranandani') || slug.includes('house-of-hiranandani') || slug.includes('communities-pune') || slug.includes('group-pune') || slug.includes('upcoming-projects-pune') || slug.includes('projects-in-pune') || slug.includes('hiranandani-pune') || slug.includes('hiranandani-hinjewadi') || slug.includes('hiranandani-hinjawadi') || slug.includes('hiranandani-township') || slug.includes('hiranandani-projects') || slug.includes('hiranandani-new-launch') || slug.includes('hiranandani-developers') || slug.includes('flats-in-pune')) return '/hiranandani-pune';
+ if (slug === 'hinjewadi-phase-4-plan' || slug === 'hinjawadi-phase-4') return '/hinjewadi-phase-4';
  if (hasTok('metro', 'ring-road', 'expressway', 'connectivity', 'airport', 'infosys', 'wipro', 'tcs', 'cognizant', 'barclays', 'capgemini') || slug.includes('ring-road') || slug.includes('metro-line')) return '/connectivity';
  if (slug.includes('north-hinjewadi')) return '/north-hinjewadi';
  if (slug.includes('hinjewadi-real-estate') || slug.includes('mahalunge-smart-city')) return '/hinjewadi-real-estate';
