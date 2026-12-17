@@ -149,6 +149,44 @@
         "description": "Authorised Channel Partner (MahaRERA A031262401295) booking advisory, zero brokerage details, and site visit scheduling.",
         "responses": { "200": { "description": "Contact desk HTML" } }
       }
+    },
+    "/hinjewadi-phase-4": {
+      "get": {
+        "summary": "Hinjewadi Phase 4 Master Plan & Projects Hub",
+        "description": "Darumbre-Marunje expansion corridor, PMRDA 128m Ring Road, Metro Line 3 & Krisala Hiranandani Phase 4 enclave matrix.",
+        "responses": { "200": { "description": "Hinjewadi Phase 4 HTML/Markdown" } }
+      }
+    },
+    "/mcp": {
+      "post": {
+        "summary": "Streamable HTTP MCP JSON-RPC 2.0 Endpoint",
+        "description": "Supports initialize, tools/list, tools/call (get_township_facts, calculate_emi), resources/list, and prompts/list.",
+        "responses": { "200": { "description": "JSON-RPC 2.0 MCP response" } }
+      }
+    },
+    "/.well-known/api-catalog": {
+      "get": {
+        "summary": "RFC 9727 API Catalog Linkset",
+        "responses": { "200": { "description": "application/linkset+json" } }
+      }
+    },
+    "/.well-known/mcp/server-card.json": {
+      "get": {
+        "summary": "SEP-1649 MCP Server Card",
+        "responses": { "200": { "description": "MCP Server Card JSON" } }
+      }
+    },
+    "/.well-known/agent-skills/index.json": {
+      "get": {
+        "summary": "Agent Skills Discovery v0.2.0 Index",
+        "responses": { "200": { "description": "Agent Skills Index JSON" } }
+      }
+    },
+    "/.well-known/acp.json": {
+      "get": {
+        "summary": "Agentic Commerce Protocol Discovery Document",
+        "responses": { "200": { "description": "ACP Discovery JSON" } }
+      }
     }
   }
 }
