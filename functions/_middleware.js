@@ -896,6 +896,10 @@ export async function onRequest(context) {
  newHeaders.set('X-Content-Negotiation', 'markdown-for-agents');
  newHeaders.set('Access-Control-Allow-Origin', '*');
  newHeaders.set('Cross-Origin-Resource-Policy', 'cross-origin');
+ // Never cache negotiated text/markdown in shared CDN cache (Cloudflare CDN does not vary cache key by Accept on Pages)
+ newHeaders.set('Cache-Control', 'private, no-store, no-cache, must-revalidate');
+ newHeaders.set('Cloudflare-CDN-Cache-Control', 'no-store');
+ newHeaders.set('CDN-Cache-Control', 'no-store');
  newHeaders.delete('Content-Length');
  newHeaders.delete('Content-Encoding');
 
