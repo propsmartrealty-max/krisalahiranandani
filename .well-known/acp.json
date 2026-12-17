@@ -1,0 +1,34 @@
+{
+  "protocol": {
+    "name": "acp",
+    "version": "2026-01-30"
+  },
+  "api_base_url": "https://krisalahiranandanitownships.com",
+  "transports": [
+    "rest",
+    "mcp"
+  ],
+  "capabilities": {
+    "services": [
+      "property-discovery",
+      "pricing-and-emi",
+      "site-visit-booking",
+      "lead-enquiry"
+    ],
+    "payment_methods": [
+      "bank_transfer",
+      "rtgs",
+      "neft",
+      "cheque"
+    ],
+    "currencies": [
+      "INR"
+    ]
+  },
+  "endpoints": {
+    "openapi": "https://krisalahiranandanitownships.com/.well-known/openapi.json",
+    "mcp": "https://krisalahiranandanitownships.com/mcp",
+    "lead_enquiry": "https://krisalahiranandanitownships.com/api/lead",
+    "catalog": "https://krisalahiranandanitownships.com/ai-facts.json"
+  }
+}
