@@ -73,6 +73,20 @@ def main() -> int:
             bad_json += 1
             errors.append(f"Invalid JSON in {jt}: {exc}")
 
+    # 3b. Verify Agent Skills SHA-256 digests
+    skills_idx = json.loads((ROOT / ".well-known/agent-skills/index.json").read_text(encoding="utf-8"))
+    import hashlib
+    for sk in skills_idx.get("skills", []):
+        sk_path = ROOT / ".well-known/agent-skills" / sk["name"] / "SKILL.md"
+        if not sk_path.exists():
+            bad_json += 1
+            errors.append(f"Missing skill file: {sk_path}")
+        else:
+            actual = "sha256:" + hashlib.sha256(sk_path.read_bytes()).hexdigest()
+            if actual != sk.get("digest"):
+                bad_json += 1
+                errors.append(f"Digest mismatch for {sk['name']}: {actual} != {sk.get('digest')}")
+
     # 4. Required edge & AI files
     required_files = [
         "_headers",

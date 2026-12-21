@@ -29,6 +29,21 @@
           "type": "text/markdown"
         }
       ]
+    },
+    {
+      "anchor": "https://krisalahiranandanitownships.com/mcp",
+      "service-desc": [
+        {
+          "href": "https://krisalahiranandanitownships.com/.well-known/mcp/server-card.json",
+          "type": "application/json"
+        }
+      ],
+      "service-doc": [
+        {
+          "href": "https://krisalahiranandanitownships.com/llms-full.txt",
+          "type": "text/markdown"
+        }
+      ]
     }
   ]
 }

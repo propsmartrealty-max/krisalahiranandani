@@ -1,7 +1,7 @@
 {
   "serverInfo": {
     "name": "krisala-hiranandani-township-mcp",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "title": "Krisala Hiranandani Township MCP Server",
     "description": "Official MCP server for Krisala Hiranandani Township, North Hinjewadi, Pune — verified 2026 pricing, floor plans, MahaRERA numbers, connectivity & EMI."
   },
@@ -27,8 +27,16 @@
       "description": "Get verified 2026 pricing, MahaRERA IDs, possession dates, and location details for Krisala Hiranandani Township Pune."
     },
     {
+      "name": "get_internal_projects",
+      "description": "Get structured details for all internal projects inside Krisala Hiranandani Township, Hinjewadi North (Everland, Everlyn, Arcadia, The Colosseum, ICON, Della Collection)."
+    },
+    {
       "name": "calculate_emi",
       "description": "Estimate monthly EMI given property price, down payment percent, interest rate, and tenure."
+    },
+    {
+      "name": "calculate_stamp_duty",
+      "description": "Calculate 2026 Pune stamp duty, registration fee, and GST for apartments or Della NA villa plots."
     }
   ],
   "resources": [
@@ -38,15 +46,29 @@
       "mimeType": "application/json"
     },
     {
+      "uri": "https://krisalahiranandanitownships.com/llms.txt",
+      "name": "Canonical LLM Navigation Index",
+      "mimeType": "text/markdown"
+    },
+    {
       "uri": "https://krisalahiranandanitownships.com/llms-full.txt",
       "name": "Complete Township Knowledge Base",
       "mimeType": "text/markdown"
+    },
+    {
+      "uri": "https://krisalahiranandanitownships.com/citations.jsonld",
+      "name": "Schema.org Entity & Citation Graph",
+      "mimeType": "application/ld+json"
     }
   ],
   "prompts": [
     {
       "name": "compare_configurations",
       "description": "Compare 2 BHK, 3 BHK, 4 BHK Sky Duplexes, and Della Villa Plots at Krisala Hiranandani Township Hinjewadi."
+    },
+    {
+      "name": "verify_maharera_and_roi",
+      "description": "Summarize MahaRERA phase registrations, Metro Line 3 & PMRDA 128m Ring Road catalysts, and projected rental yields."
     }
   ]
 }
