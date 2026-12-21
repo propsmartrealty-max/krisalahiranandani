@@ -46,7 +46,15 @@
 # Calculator Silo Aliases
 /emi-calculator         /hiranandani-emi-calculator 301
 /mortgage-calculator    /hiranandani-emi-calculator 301
-/stamp-duty-calculator  /hiranandani-emi-calculator 301
+/stamp-duty-calculator  /pune-stamp-duty-registration-calculator 301
+/hinjewadi-north        /krisala-hiranandani-township-hinjewadi-north 301
+/hinjawadi-north        /krisala-hiranandani-township-hinjewadi-north 301
+/everland-hinjewadi     /everland              301
+/everland-phase-1       /everland              301
+/faq                    /faqs                  301
+/research-dossier       /township-research-dossier 301
+/joint-venture          /krisala-developers-hiranandani-communities 301
+/della-equestrian       /della-equestrian-precinct 301
 /krisala-hiranandani-emi /hiranandani-emi-calculator 301
 
 # Competitor Comparison Permutations

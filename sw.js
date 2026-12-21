@@ -1,10 +1,10 @@
-const CACHE_NAME = 'krisala-hiranandani-v22';
+const CACHE_NAME = 'krisala-hiranandani-v23';
 const OFFLINE_URL = '/offline.html';
 
 const CORE_ASSETS = [
  '/',
- '/style.min.css?v=20261130_ui1',
- '/app.min.js?v=20261130_ui1',
+ '/style.min.css?v=20261221_exp1',
+ '/app.min.js?v=20261217_pad1',
  '/style.css',
  '/app.js',
  '/offline.html',
@@ -27,10 +27,18 @@ const SILO_ASSETS = [
  '/hinjewadi-it-park-companies-directory',
  '/maharera-project-verification-guide',
  '/colosseum',
+ '/everland',
  '/everlyn',
  '/arcadia',
  '/icon',
  '/della',
+ '/della-equestrian-precinct',
+ '/krisala-hiranandani-township-hinjewadi-north',
+ '/krisala-developers-hiranandani-communities',
+ '/faqs',
+ '/township-research-dossier',
+ '/hinjewadi-phase-4',
+ '/colosseum-hinjewadi-investment-returns-2026',
  '/racecourse',
  '/amenities',
  '/pricing',
