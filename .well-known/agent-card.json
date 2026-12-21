@@ -3,6 +3,13 @@
   "description": "Official AI discovery and property advisory agent for Krisala Hiranandani Township, Hinjewadi North, Pune — verified 2026 pricing, floor plans, MahaRERA registrations, EMI & stamp duty calculators, and site visit scheduling.",
   "url": "https://krisalahiranandanitownships.com/mcp",
   "version": "1.1.0",
+  "supportedInterfaces": [
+    {
+      "url": "https://krisalahiranandanitownships.com/mcp",
+      "protocolBinding": "HTTP+JSON",
+      "protocolVersion": "1.0"
+    }
+  ],
   "provider": {
     "organization": "Krisala Hiranandani Township Experience Center",
     "url": "https://krisalahiranandanitownships.com/"
