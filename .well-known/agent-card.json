@@ -1,0 +1,70 @@
+{
+  "name": "Krisala Hiranandani Township Concierge",
+  "description": "Official AI discovery and property advisory agent for Krisala Hiranandani Township, Hinjewadi North, Pune — verified 2026 pricing, floor plans, MahaRERA registrations, EMI & stamp duty calculators, and site visit scheduling.",
+  "url": "https://krisalahiranandanitownships.com/mcp",
+  "version": "1.1.0",
+  "provider": {
+    "organization": "Krisala Hiranandani Township Experience Center",
+    "url": "https://krisalahiranandanitownships.com/"
+  },
+  "documentationUrl": "https://krisalahiranandanitownships.com/llms-full.txt",
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "stateTransitionHistory": false
+  },
+  "defaultInputModes": [
+    "application/json",
+    "text/plain"
+  ],
+  "defaultOutputModes": [
+    "application/json",
+    "text/markdown"
+  ],
+  "skills": [
+    {
+      "id": "township-facts-and-pricing",
+      "name": "Township Facts, Internal Sectors & 2026 Pricing",
+      "description": "Retrieve verified 2026 pricing, configurations, carpet areas, MahaRERA IDs, and details for Everland, Everlyn, Arcadia, The Colosseum, ICON, and The Della Collection.",
+      "tags": [
+        "real-estate",
+        "hinjewadi-north",
+        "krisala-hiranandani",
+        "maharera",
+        "pricing"
+      ],
+      "examples": [
+        "What is the starting price of 2 BHK and 3 BHK flats in Krisala Hiranandani Township Hinjewadi North?",
+        "List all internal projects and MahaRERA registration numbers in Krisala Hiranandani Township."
+      ]
+    },
+    {
+      "id": "emi-and-stamp-duty-calculator",
+      "name": "Pune Home Loan EMI & Stamp Duty Calculator",
+      "description": "Compute monthly home loan EMI in INR, Maharashtra stamp duty (7% standard / 6% sole female rebate), ₹30,000 capped registration fee, and GST.",
+      "tags": [
+        "emi",
+        "stamp-duty",
+        "pune",
+        "calculator"
+      ],
+      "examples": [
+        "Calculate stamp duty and registration charges for a ₹79 Lakh 2 BHK flat for a sole female buyer in Pune."
+      ]
+    },
+    {
+      "id": "site-visit-and-lead-enquiry",
+      "name": "Site Visit Booking & Cost Sheet Enquiry",
+      "description": "Schedule a guided site visit or request official floor plans and 2026 cost sheets at North Hinjawadi, Darumbre, Pune 410506.",
+      "tags": [
+        "site-visit",
+        "brochure",
+        "cost-sheet",
+        "hinjewadi"
+      ],
+      "examples": [
+        "Schedule a guided site visit to The Colosseum Phase 4 and Della Collection in Hinjewadi North."
+      ]
+    }
+  ]
+}

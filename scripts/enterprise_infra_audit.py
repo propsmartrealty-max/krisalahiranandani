@@ -50,6 +50,7 @@ def main() -> int:
     # 3. Core JSON & discovery manifests
     json_targets = [
         ".well-known/acp.json",
+        ".well-known/agent-card.json",
         ".well-known/agent-skills/index.json",
         ".well-known/ai-plugin.json",
         ".well-known/api-catalog",

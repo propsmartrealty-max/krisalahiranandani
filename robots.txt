@@ -29,6 +29,7 @@ Allow: /.well-known/api-catalog
 Allow: /.well-known/mcp/server-card.json
 Allow: /.well-known/agent-skills/index.json
 Allow: /.well-known/acp.json
+Allow: /.well-known/agent-card.json
 Allow: /.well-known/http-message-signatures-directory
 Allow: /mcp
 Allow: /press-releases.json

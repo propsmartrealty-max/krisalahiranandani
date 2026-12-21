@@ -95,6 +95,7 @@ AI_AND_FEED_URLS = [
     f"{BASE_URL}/.well-known/mcp/server-card.json",
     f"{BASE_URL}/.well-known/agent-skills/index.json",
     f"{BASE_URL}/.well-known/acp.json",
+    f"{BASE_URL}/.well-known/agent-card.json",
     f"{BASE_URL}/.well-known/http-message-signatures-directory",
 ]
 
