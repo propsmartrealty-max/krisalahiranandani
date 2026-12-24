@@ -131,6 +131,7 @@ CORE_PILLAR_PATHS = {
     "/pune-property-rates-2026",
     "/everland",
     "/krisala-hiranandani-township-hinjewadi-north",
+    "/della-townships-pune",
     "/della-equestrian-precinct",
     "/krisala-developers-hiranandani-communities",
     "/faqs",
