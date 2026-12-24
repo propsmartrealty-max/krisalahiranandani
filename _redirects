@@ -1,324 +1,98 @@
-# Cloudflare Pages Redirects Configuration
-# Documentation: https://developers.cloudflare.com/pages/configuration/redirects/
+# Cloudflare Pages Redirects Configuration (<= 100 Rules Limit)
+# Dynamic permutation & /explore/ consolidation handled by functions/_middleware.js
 
-# 301 Permanent Redirects to Canonical Clean URLs
-/mr                   /                      301
-/mr/*                 /                      301
-/home                 /                      301
-/township             /                      301
-/della-plots          /della                 301
-/della-townships        /della-townships-pune 301
-/della-township         /della-townships-pune 301
-/della-township-pune    /della-townships-pune 301
-/della-townships-hinjewadi /della-townships-pune 301
-/della-townships-hinjawadi /della-townships-pune 301
-/jimmy-mistry-della-pune /della-townships-pune 301
-/della-luxury-plots     /della 301
-/master-plan          /masterplan            301
-/location             /neighborhood          301
-/insights             /blog                  301
-/privacy              /privacy-policy        301
-/terms                /privacy-policy        301
-/thankyou             /thank-you             301
-
-# 301 Permanent Redirects for Sitemap Index Variations
-/sitemap_index.xml    /sitemap-index.xml     301
-/sitemap-index        /sitemap-index.xml     301
-/sitemaps.xml         /sitemap-index.xml     301
-/sitemap              /sitemap.xml           301
-
-# Sub-sitemap 301 redirects for search engine crawlers to root
-/public/sitemaps/:splat /:splat 301
-/sitemaps/:splat        /:splat 301
-
-# Ecosystem Silo Aliases
-/sector-arcadia       /arcadia               301
-/arcadia-residences   /arcadia               301
-/sector-icon          /icon                  301
-/icon-duplex          /icon                  301
-/price-list           /pricing               301
-/payment-plans        /pricing               301
-/cost-sheet           /pricing               301
-/polo-club            /racecourse            301
-/equestrian           /racecourse            301
-/media                /gallery               301
-/master-amenities     /amenities             301
-/facilities           /amenities             301
-/clubhouse            /amenities             301
-/nri-desk             /nri                   301
-/nri-investors        /nri                   301
-/nri-guide            /nri                   301
-/transit              /connectivity          301
-/infrastructure       /connectivity          301
-# Calculator Silo Aliases
-/emi-calculator         /hiranandani-emi-calculator 301
-/mortgage-calculator    /hiranandani-emi-calculator 301
-/stamp-duty-calculator  /pune-stamp-duty-registration-calculator 301
-/hinjewadi-north        /krisala-hiranandani-township-hinjewadi-north 301
-/hinjawadi-north        /krisala-hiranandani-township-hinjewadi-north 301
-/everland-hinjewadi     /everland              301
-/everland-phase-1       /everland              301
-/faq                    /faqs                  301
-/research-dossier       /township-research-dossier 301
-/joint-venture          /krisala-developers-hiranandani-communities 301
-/della-equestrian       /della-equestrian-precinct 301
-/krisala-hiranandani-emi /hiranandani-emi-calculator 301
-
-# Competitor Comparison Permutations
-/hiranandani-vs-godrej-hinjewadi            /compare#godrej 301
-/hiranandani-vs-godrej                      /compare#godrej 301
-/hiranandani-vs-lodha-hinjewadi             /compare#lodha 301
-/hiranandani-vs-lodha                       /compare#lodha 301
-/hiranandani-vs-kolte-patil-life-republic   /compare#kolte-patil 301
-/hiranandani-vs-life-republic               /compare#kolte-patil 301
-/hiranandani-vs-vtp-earth-one               /compare#vtp 301
-/hiranandani-vs-vtp                         /compare#vtp 301
-
-# Colosseum Silo Aliases
-/the-colosseum        /colosseum             301
-/codename-colosseum   /colosseum             301
-/collosum             /colosseum             301
-/the-collosum         /colosseum             301
-/phase-4              /colosseum             301
-/colosseum-brochure   /public/brochure/Krisala-Hiranandani-The-Colosseum-Phase4-Dossier.pdf 302
-/colosseum-dossier    /public/brochure/Krisala-Hiranandani-The-Colosseum-Phase4-Dossier.pdf 302
-/merchant-feed        /google-merchant-feed.xml 301
-/google-shopping      /google-merchant-feed.xml 301
-# Real Estate Master Hub Aliases
-/pune                 /pune-real-estate      301
-/pune-property        /pune-real-estate      301
-/pune-realestate      /pune-real-estate      301
-/pune-market          /pune-real-estate      301
-/pune-real-estate-market /pune-real-estate   301
-/pune-real-estate-2026   /pune-real-estate   301
-/pune-property-market    /pune-real-estate   301
-/flats-in-pune           /pune-real-estate   301
-/flats-for-sale-in-pune  /pune-real-estate   301
-/luxury-apartments-in-pune /pune-real-estate 301
-/integrated-townships-in-pune /pune-real-estate 301
-/best-residential-projects-in-pune /pune-real-estate 301
-/pune-property-price-trends /pune-real-estate 301
-/west-pune-real-estate   /pune-real-estate   301
-
-/hinjewadi            /hinjewadi-real-estate 301
-/hinjawadi            /hinjewadi-real-estate 301
-/hinjewadi-property   /hinjewadi-real-estate 301
-/hinjewadi-realestate /hinjewadi-real-estate 301
-/hinjewadi-real-estate-market /hinjewadi-real-estate 301
-/hinjewadi-real-estate-2026   /hinjewadi-real-estate 301
-/flats-in-hinjewadi    /hinjewadi-real-estate 301
-/flats-for-sale-in-hinjewadi /hinjewadi-real-estate 301
-/flats-in-hinjawadi    /hinjewadi-real-estate 301
-/flats-for-sale-in-hinjawadi /hinjewadi-real-estate 301
-/apartments-in-hinjewadi /hinjewadi-real-estate 301
-/apartments-in-hinjawadi /hinjewadi-real-estate 301
-/flats-near-hinjewadi-it-park /hinjewadi-real-estate 301
-/flats-near-hinjawadi-it-park /hinjewadi-real-estate 301
-/hinjewadi-phase-1-flats /hinjewadi-real-estate 301
-/hinjewadi-phase-2-flats /hinjewadi-real-estate 301
-/hinjewadi-phase-3-flats /hinjewadi-real-estate 301
-/north-hinjewadi-flats /hinjewadi-real-estate 301
-/north-hinjawadi-flats /hinjewadi-real-estate 301
-
-# Primary Brand & Township Permutations
-/krisala-hiranandani                    / 301
-/krisala-hiranandani-pune               / 301
-/krisala-hiranandani-township           / 301
-/krisala-hiranandani-township-pune      / 301
-/krisala-hiranandani-township-hinjewadi / 301
-/krisala-hiranandani-township-hinjawadi / 301
-/krisala-hiranandani-hinjewadi          / 301
-/krisala-hiranandani-hinjawadi          / 301
-/krisala-hiranandani-darumbre           / 301
-/krisala-hiranandani-marunji            / 301
-/hiranandani-krisala                    / 301
-/hiranandani-krisala-township           / 301
-/krisala-hiranandani-pune/*             /:splat 301
-/krisala-hiranandani-township-pune/*    /:splat 301
-/della-racecourse-pune                  /della-racecourse 301
-/hiranandani-krisala-pune               /hiranandani-pune 301
-/hiranandani-krisala-hinjewadi          /hiranandani-pune 301
-/hiranandani-hinjewadi                  /hiranandani-pune 301
-/hiranandani-hinjawadi                  /hiranandani-pune 301
-/hiranandani-township                   /hiranandani-pune 301
-/hiranandani-township-pune              /hiranandani-pune 301
-/hiranandani-township-hinjewadi         /hiranandani-pune 301
-/krisala-township                       / 301
-/krisala-township-hinjewadi             / 301
-/krisala-township-pune                  / 301
-# Brand Typo & Phonetical Permutations (Universal Coverage)
-/krisala-hiranajdani                    / 301
-/krisala-hiranajdani-township           / 301
-/krisala-hiranajdani-hinjewadi          / 301
-/krisala-hiranajdani-pune               / 301
-/krisala-hiranadani                     / 301
-/krisala-hiranadani-township            / 301
-/krisala-hiranadani-hinjewadi           / 301
-/krisala-hiranadani-pune                / 301
-/krisala-hirnandani                     / 301
-/krisala-hirnandani-township            / 301
-/krisla-hiranandani                     / 301
-/krisla-hiranandani-township            / 301
-
-# Pune Real Estate Macro Market Permutations
-/pune-real-estate-market                /pune-real-estate 301
-/pune-property-rates                    /pune-real-estate 301
-/pune-property-price-trends             /pune-real-estate 301
-/flats-for-sale-in-pune                 /pune-real-estate 301
-/luxury-apartments-in-pune              /pune-real-estate 301
-/integrated-townships-in-pune           /pune-real-estate 301
-/best-township-in-pune                  /pune-real-estate 301
-/property-investment-in-pune            /pune-real-estate 301
-/west-pune-real-estate                  /pune-real-estate 301
-
-# Hinjewadi Real Estate Micro Market Permutations
-/hinjewadi-property-rates               /hinjewadi-real-estate 301
-/hinjewadi-real-estate-market           /hinjewadi-real-estate 301
-/flats-in-hinjewadi-phase-1             /hinjewadi-real-estate 301
-/flats-in-hinjewadi-phase-2             /hinjewadi-real-estate 301
-/flats-in-hinjewadi-phase-3             /hinjewadi-real-estate 301
-/north-hinjewadi-real-estate            /hinjewadi-real-estate 301
-/apartments-near-infosys-hinjewadi      /hinjewadi-real-estate 301
-/apartments-near-wipro-hinjewadi        /hinjewadi-real-estate 301
-/apartments-near-tcs-hinjewadi          /hinjewadi-real-estate 301
-
-# Enclave & Sector Permutations
-/krisala-hiranandani-colosseum          /colosseum 301
-/the-colosseum-hinjewadi                /colosseum 301
-/colosseum-phase-4                      /colosseum 301
-/codename-the-colosseum                 /colosseum 301
-/krisala-hiranandani-arcadia            /arcadia 301
-/sector-arcadia-hinjewadi               /arcadia 301
-/arcadia-hinjewadi                      /arcadia 301
-/krisala-hiranandani-icon               /icon 301
-/sector-icon-hinjewadi                  /icon 301
-/icon-hinjewadi                         /icon 301
-/krisala-hiranandani-duplex             /icon 301
-/krisala-hiranandani-della              /della 301
-/della-villa-plots                      /della 301
-/della-collection                       /della 301
-/della-resorts-hinjewadi                /della 301
-/krisala-hiranandani-everlyn            /everlyn 301
-/sector-everlyn-hinjewadi               /everlyn 301
-/everlyn-hinjewadi                      /everlyn 301
-/krisala-hiranandani-everland           /everlyn 301
-
-# Transaction & Buying Intent Permutations
-/krisala-hiranandani-price              /pricing 301
-/krisala-hiranandani-price-list         /hiranandani-price-list-2026 301
-/krisala-hiranandani-cost-sheet         /hiranandani-price-list-2026 301
-/krisala-hiranandani-payment-plan       /pricing 301
-/krisala-hiranandani-floor-plans        /floor-plans 301
-/krisala-hiranandani-sample-flat        /gallery 301
-/krisala-hiranandani-brochure           /public/brochure/Krisala-Hiranandani-Township-Brochure.pdf 302
-/krisala-hiranandani-contact            /site-address 301
-/krisala-hiranandani-phone              /site-address 301
-/krisala-hiranandani-rera               /construction-status 301
-/krisala-hiranandani-possession         /construction-status 301
-/krisala-hiranandani-reviews            /reviews 301
-
-# Direct Hiranandani Transactional Keywords
-/hiranandani-price                      /hiranandani-price-list-2026 301
-/hiranandani-price-list                 /hiranandani-price-list-2026 301
-/hiranandani-cost-sheet                 /hiranandani-price-list-2026 301
-/hiranandani-payment-plan               /hiranandani-price-list-2026 301
-/hiranandani-floor-plans                /floor-plans 301
-/hiranandani-brochure                   /public/brochure/Krisala-Hiranandani-Township-Brochure.pdf 302
-/hiranandani-sample-flat                /gallery 301
-/hiranandani-reviews                    /reviews 301
-/hiranandani-rera                       /construction-status 301
-/hiranandani-possession                 /construction-status 301
-/hiranandani-contact                    /site-address 301
-/hiranandani-phone                      /site-address 301
-/hiranandani-site-address               /site-address 301
-/hiranandani-sales-office               /site-address 301
-
-# Security Directives (RFC 9116)
-/security.txt         /.well-known/security.txt 301
-
-# Explore Silo Redirects (Canonical Consolidation)
-/explore/hiranandani-pune                /hiranandani-pune 301
-/explore/hiranandani-township-pune       /hiranandani-pune 301
-/explore/hiranandani-hinjewadi           / 301
-/explore/dr-niranjan-hiranandani-pune    /hiranandani-pune 301
-/explore/hiranandani-group-pune          /hiranandani-pune 301
-/explore/house-of-hiranandani-pune       /hiranandani-pune 301
-/explore/hiranandani-flats-in-pune       /pune-real-estate 301
-/explore/hiranandani-luxury-apartments-pune /pune-real-estate 301
-/explore/hiranandani-price-list-2026     /hiranandani-price-list-2026 301
-/explore/krisala-hiranandani-price-list-2026 /hiranandani-price-list-2026 301
-/explore/hiranandani-cost-sheet          /pricing 301
-/explore/hiranandani-pune-cost-sheet-download /pricing 301
-/explore/hiranandani-brochure-pdf        /public/brochure/Krisala-Hiranandani-Township-Brochure.pdf 302
-/explore/krisala-hiranandani-brochure-download-2026-pdf /public/brochure/Krisala-Hiranandani-Township-Brochure.pdf 302
-/explore/hiranandani-floor-plans         /floor-plans 301
-/explore/hiranandani-sample-flat-video   /gallery 301
-/explore/hiranandani-reviews-pune        /reviews 301
-/explore/hiranandani-site-address-pune   /site-address 301
-/explore/hiranandani-booking-office-pune /site-address 301
-/explore/hiranandani-rera-number-pune    /construction-status 301
-/explore/hiranandani-contact-number      /site-address 301
-/explore/hiranandani-possession-date-pune /construction-status 301
-/explore/hiranandani-pre-launch-offers-pune /pricing 301
-/explore/hiranandani-colosseum-pune      /colosseum 301
-/explore/hiranandani-2-bhk-pune          /arcadia 301
-/explore/hiranandani-3-bhk-pune          /arcadia 301
-/explore/hiranandani-4-bhk-pune          /icon 301
-/explore/hiranandani-della-pune          /della 301
-/explore/the-colosseum                   /colosseum 301
-/explore/the-colosseum-hinjewadi         /colosseum 301
-/explore/sector-icon                     /icon 301
-/explore/sector-icon-hinjewadi           /icon 301
-/explore/sector-arcadia                  /arcadia 301
-/explore/sector-arcadia-hinjewadi        /arcadia 301
-/explore/flats-in-marunji-hinjewadi      /explore/hiranandani-marunji 301
-/explore/                                /explore 301
-
-# Global NRI & International Regional Shortcuts
-/nri-dubai                               /nri/dubai-uae 301
-/nri-uae                                 /nri/dubai-uae 301
-/nri-usa                                 /nri/usa-silicon-valley 301
-/nri-uk                                  /nri/uk-london 301
-/nri-singapore                           /nri/singapore 301
-/nri-australia                           /nri/australia-sydney 301
-/nri-canada                              /nri/canada-toronto 301
-/hiranandani-usd                         /nri/usa-silicon-valley 301
-/hiranandani-aed                         /nri/dubai-uae 301
-/hiranandani-gbp                         /nri/uk-london 301
-/hiranandani-sgd                         /nri/singapore 301
-/hiranandani-aud                         /nri/australia-sydney 301
-/hiranandani-cad                         /nri/canada-toronto 301
-
-# Local Business & Site Address Shortcuts
-/site-address                            /site-address 200
-/sales-office                            /site-address 301
-/location-map                            /site-address 301
-/how-to-reach                            /site-address 301
-/experience-center                       /site-address 301
-/darumbre-site                           /site-address 301
-/hiranandani-location                    /site-address 301
-
-# Dedicated Competitor Intercept Clean URLs
-/compare/vs-godrej-river-royale          /compare/vs-godrej-river-royale.html 200
-/compare/vs-lodha-sylvan                 /compare/vs-lodha-sylvan.html 200
-/compare/vs-kolte-patil-life-republic    /compare/vs-kolte-patil-life-republic.html 200
-
-# Verified Reviews & Buyer Ratings Clean URLs
-/reviews                                 /reviews.html 200
-/hiranandani-hinjewadi-reviews           /reviews 301
-/hiranandani-pune-reviews                /reviews 301
-/hiranandani-reviews                     /reviews 301
-/krisala-hiranandani-reviews             /reviews 301
-
-# Major SEO Expansion Hubs
-/floor-plans                             /floor-plans.html 200
-/hiranandani-floor-plans                 /floor-plans 301
-/construction-status                     /construction-status.html 200
-/hiranandani-construction-status         /construction-status 301
-/possession-date                         /construction-status 301
-/north-hinjewadi                         /north-hinjewadi.html 200
-/hiranandani-north-hinjewadi             /north-hinjewadi 301
-/hiranandani-hinjewadi-phase-3           /connectivity 301
-/hiranandani-hinjewadi-phase-4           /colosseum 301
-
-
+/mr                                        /                                      301
+/home                                      /                                      301
+/township                                  /                                      301
+/della-plots                               /della                                 301
+/della-townships                           /della-townships-pune                  301
+/della-township                            /della-townships-pune                  301
+/della-township-pune                       /della-townships-pune                  301
+/della-townships-hinjewadi                 /della-townships-pune                  301
+/della-townships-hinjawadi                 /della-townships-pune                  301
+/jimmy-mistry-della-pune                   /della-townships-pune                  301
+/della-luxury-plots                        /della                                 301
+/master-plan                               /masterplan                            301
+/location                                  /neighborhood                          301
+/insights                                  /blog                                  301
+/privacy                                   /privacy-policy                        301
+/terms                                     /privacy-policy                        301
+/thankyou                                  /thank-you                             301
+/sitemap_index.xml                         /sitemap-index.xml                     301
+/sitemap-index                             /sitemap-index.xml                     301
+/sitemaps.xml                              /sitemap-index.xml                     301
+/sitemap                                   /sitemap.xml                           301
+/sector-arcadia                            /arcadia                               301
+/arcadia-residences                        /arcadia                               301
+/sector-icon                               /icon                                  301
+/icon-duplex                               /icon                                  301
+/price-list                                /pricing                               301
+/payment-plans                             /pricing                               301
+/cost-sheet                                /pricing                               301
+/polo-club                                 /racecourse                            301
+/equestrian                                /racecourse                            301
+/media                                     /gallery                               301
+/master-amenities                          /amenities                             301
+/facilities                                /amenities                             301
+/clubhouse                                 /amenities                             301
+/nri-desk                                  /nri                                   301
+/nri-investors                             /nri                                   301
+/nri-guide                                 /nri                                   301
+/transit                                   /connectivity                          301
+/infrastructure                            /connectivity                          301
+/emi-calculator                            /hiranandani-emi-calculator            301
+/mortgage-calculator                       /hiranandani-emi-calculator            301
+/stamp-duty-calculator                     /pune-stamp-duty-registration-calculator 301
+/hinjewadi-north                           /krisala-hiranandani-township-hinjewadi-north 301
+/hinjawadi-north                           /krisala-hiranandani-township-hinjewadi-north 301
+/everland-hinjewadi                        /everland                              301
+/everland-phase-1                          /everland                              301
+/faq                                       /faqs                                  301
+/research-dossier                          /township-research-dossier             301
+/joint-venture                             /krisala-developers-hiranandani-communities 301
+/della-equestrian                          /della-equestrian-precinct             301
+/krisala-hiranandani-emi                   /hiranandani-emi-calculator            301
+/hiranandani-vs-godrej-hinjewadi           /compare#godrej                        301
+/hiranandani-vs-godrej                     /compare#godrej                        301
+/hiranandani-vs-lodha-hinjewadi            /compare#lodha                         301
+/hiranandani-vs-lodha                      /compare#lodha                         301
+/hiranandani-vs-kolte-patil-life-republic  /compare#kolte-patil                   301
+/hiranandani-vs-life-republic              /compare#kolte-patil                   301
+/hiranandani-vs-vtp-earth-one              /compare#vtp                           301
+/hiranandani-vs-vtp                        /compare#vtp                           301
+/the-colosseum                             /colosseum                             301
+/codename-colosseum                        /colosseum                             301
+/collosum                                  /colosseum                             301
+/the-collosum                              /colosseum                             301
+/phase-4                                   /colosseum                             301
+/colosseum-brochure                        /public/brochure/Krisala-Hiranandani-The-Colosseum-Phase4-Dossier.pdf 302
+/colosseum-dossier                         /public/brochure/Krisala-Hiranandani-The-Colosseum-Phase4-Dossier.pdf 302
+/merchant-feed                             /google-merchant-feed.xml              301
+/google-shopping                           /google-merchant-feed.xml              301
+/pune                                      /pune-real-estate                      301
+/pune-property                             /pune-real-estate                      301
+/pune-realestate                           /pune-real-estate                      301
+/pune-market                               /pune-real-estate                      301
+/pune-real-estate-market                   /pune-real-estate                      301
+/pune-real-estate-2026                     /pune-real-estate                      301
+/pune-property-market                      /pune-real-estate                      301
+/flats-in-pune                             /pune-real-estate                      301
+/flats-for-sale-in-pune                    /pune-real-estate                      301
+/luxury-apartments-in-pune                 /pune-real-estate                      301
+/integrated-townships-in-pune              /pune-real-estate                      301
+/best-residential-projects-in-pune         /pune-real-estate                      301
+/pune-property-price-trends                /pune-real-estate                      301
+/west-pune-real-estate                     /pune-real-estate                      301
+/hinjewadi                                 /hinjewadi-real-estate                 301
+/hinjawadi                                 /hinjewadi-real-estate                 301
+/hinjewadi-property                        /hinjewadi-real-estate                 301
+/hinjewadi-realestate                      /hinjewadi-real-estate                 301
+/hinjewadi-real-estate-market              /hinjewadi-real-estate                 301
+/hinjewadi-real-estate-2026                /hinjewadi-real-estate                 301
+/flats-in-hinjewadi                        /hinjewadi-real-estate                 301
+/flats-for-sale-in-hinjewadi               /hinjewadi-real-estate                 301
+/mr/*                                      /                                      301
+/public/sitemaps/:splat                    /:splat                                301
+/sitemaps/:splat                           /:splat                                301
+/krisala-hiranandani-pune/*                /:splat                                301
+/krisala-hiranandani-township-pune/*       /:splat                                301

@@ -44,7 +44,7 @@ Allow: /citations.jsonld
 Allow: /geo-township.geojson
 Allow: /township-press-feed.json
 Disallow: /analytics.html
-Disallow: /*.md$
+Disallow: /README.md
 Disallow: /*.toml$
 Disallow: /*.zone$
 Disallow: /scripts/
