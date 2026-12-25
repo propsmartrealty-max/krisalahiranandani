@@ -1,5 +1,5 @@
 # Krisala Hiranandani Township — Enterprise Google Indexing Report
-**Generated:** 2026-12-25 08:26:26 UTC  
+**Generated:** 2026-12-25 13:30:54 UTC  
 **GSC Property:** `sc-domain:krisalahiranandanitownships.com`  
 **Mode:** `LIVE`  
 
