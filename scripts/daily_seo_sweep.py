@@ -33,6 +33,8 @@ def main():
     print(f"Krisala Hiranandani Master SEO Sweep Started: {datetime.now(timezone.utc).isoformat()}")
 
     run_step("1. Rebuild Canonical XML Sitemaps & Index", f"{sys.executable} scripts/generate_programmatic_sitemaps.py")
+    run_step("1b. Enterprise Infrastructure & Schema Audit", f"{sys.executable} scripts/enterprise_infra_audit.py")
+    run_step("1c. Gemini API SEO Calibration Audit", f"{sys.executable} scripts/gemini_seo_auditor.py")
     run_step(
         "2. Enterprise Google Indexing Orchestrator (GSC + WebSub + IndexNow + Batch)",
         f"{sys.executable} scripts/enterprise_google_indexing_suite.py --mode full --live-preflight",

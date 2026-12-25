@@ -44,9 +44,10 @@ jobs:
           python -m pip install --upgrade pip
           pip install requests google-auth google-api-python-client beautifulsoup4
 
-      - name: Verify Canonical Sitemaps & AMP Stories
+      - name: Verify Canonical Sitemaps, Infra Audit & AMP Stories
         run: |
           python scripts/generate_programmatic_sitemaps.py
+          python scripts/enterprise_infra_audit.py
           npm install -g amphtml-validator || true
           python scripts/validate_amp_guards.py
 
@@ -70,8 +71,11 @@ jobs:
           URLS=(
             "https://krisalahiranandanitownships.com/"
             "https://krisalahiranandanitownships.com/hiranandani-pune"
+            "https://krisalahiranandanitownships.com/krisala-hiranandani-township-hinjewadi-north"
+            "https://krisalahiranandanitownships.com/della-townships-pune"
             "https://krisalahiranandanitownships.com/della-racecourse"
             "https://krisalahiranandanitownships.com/della"
+            "https://krisalahiranandanitownships.com/everland"
             "https://krisalahiranandanitownships.com/hiranandani-price-list-2026"
             "https://krisalahiranandanitownships.com/pricing"
             "https://krisalahiranandanitownships.com/floor-plans"
@@ -79,9 +83,16 @@ jobs:
             "https://krisalahiranandanitownships.com/colosseum"
             "https://krisalahiranandanitownships.com/arcadia"
             "https://krisalahiranandanitownships.com/icon"
-            "https://krisalahiranandanitownships.com/explore/hiranandani-marunji"
+            "https://krisalahiranandanitownships.com/krisala-hiranandani-2-bhk-hinjewadi"
+            "https://krisalahiranandanitownships.com/krisala-hiranandani-3-bhk-hinjewadi"
+            "https://krisalahiranandanitownships.com/krisala-hiranandani-4-bhk-duplex-hinjewadi"
+            "https://krisalahiranandanitownships.com/krisala-hiranandani-location-map-connectivity"
+            "https://krisalahiranandanitownships.com/faqs"
+            "https://krisalahiranandanitownships.com/township-research-dossier"
             "https://krisalahiranandanitownships.com/llms.txt"
             "https://krisalahiranandanitownships.com/ai-facts.json"
+            "https://krisalahiranandanitownships.com/.well-known/agent-card.json"
+            "https://krisalahiranandanitownships.com/.well-known/mcp/server-card.json"
           )
           for u in "${URLS[@]}"; do
             curl -s -o /dev/null -w "%{http_code} %{time_total}s: $u\n" -H "User-Agent: Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" "$u" || true

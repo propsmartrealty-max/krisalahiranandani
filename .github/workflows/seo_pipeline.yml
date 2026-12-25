@@ -30,28 +30,15 @@ jobs:
         run: |
           python scripts/generate_programmatic_sitemaps.py
 
-      - name: Validate XML, JSON Manifests & Schema Integrity
+      - name: Run Enterprise Infra & Schema Audit
         run: |
-          python -c "
-          import glob, json, re, xml.etree.ElementTree as ET
+          python scripts/enterprise_infra_audit.py
 
-          for xml_file in glob.glob('*.xml'):
-              ET.parse(xml_file)
-              print(f'✓ Validated {xml_file}')
-
-          for mf in ['ai-facts.json', 'citations.jsonld', 'geo-township.geojson', 'feed.json']:
-              with open(mf, 'r', encoding='utf-8') as fp:
-                  json.load(fp)
-              print(f'✓ Validated {mf}')
-
-          for f in glob.glob('*.html') + ['thank-you/index.html']:
-              with open(f, 'r', encoding='utf-8') as fp:
-                  content = fp.read()
-              scripts = re.findall(r'<script type=[\"\x27]application/ld\+json[\"\x27]>([\s\S]*?)</script>', content)
-              for s in scripts:
-                  json.loads(s.strip())
-          print('✓ All Schemas, XML and AI manifests valid')
-          "
+      - name: Gemini API SEO Calibration Audit
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+        run: |
+          python scripts/gemini_seo_auditor.py
 
       - name: Notify IndexNow API & WebSub
         run: |
