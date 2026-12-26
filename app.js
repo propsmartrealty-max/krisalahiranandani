@@ -167,6 +167,17 @@ body: JSON.stringify(payload)
 });
 if (res.ok) return true;
 } catch (e) {}
+if (window.KXH_APPS_SCRIPT_URL) {
+try {
+await fetch(window.KXH_APPS_SCRIPT_URL, {
+method: 'POST',
+mode: 'no-cors',
+headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+body: JSON.stringify(payload)
+});
+return true;
+} catch (e) {}
+}
 try {
 const fsRes = await fetch('https://formsubmit.co/ajax/propsmartrealty@gmail.com', {
 method: 'POST',
