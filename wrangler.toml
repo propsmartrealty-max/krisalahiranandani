@@ -11,4 +11,9 @@ PRIMARY_DOMAIN = "krisalahiranandanitownships.com"
 CONCIERGE_PHONE = "+917744009295"
 CONCIERGE_EMAIL = "propsmartrealty@gmail.com"
 
+[[d1_databases]]
+binding = "LEADS_DB"
+database_name = "krisala-leads-db"
+database_id = "f017ed8d-a356-4bc3-9dfe-8a438e277e9b"
+
 

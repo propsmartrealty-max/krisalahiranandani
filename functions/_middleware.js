@@ -234,6 +234,7 @@ function applyEdgeHtmlRewriter(response, url, isWhitelistedBot, request) {
  const canonicalUrl = `https://krisalahiranandanitownships.com${cleanPath}`;
  const isPrivateOrErrorRoute = path.includes('thank-you') ||
  path.includes('analytics') ||
+ path.includes('/leads') ||
  path.includes('404') ||
  response.status === 404 ||
  response.status === 403;
@@ -779,6 +780,7 @@ export async function onRequest(context) {
  // Route-Aware X-Robots-Tag: Prevents indexing of private thank-you and analytics pages
  const isPrivateOrErrorRoute = path.includes('thank-you') ||
  path.includes('analytics') ||
+ path.includes('/leads') ||
  path.includes('404') ||
  response.status === 404 ||
  response.status === 403;

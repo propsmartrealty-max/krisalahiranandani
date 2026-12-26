@@ -91,6 +91,28 @@ export async function onRequestPost(context) {
  // Multi-Channel Dispatch Tasks
  const dispatchTasks = [];
 
+ // 0. Durable Cloudflare D1 Persistence (Primary Lead Vault)
+ if (env?.LEADS_DB) {
+   dispatchTasks.push(
+     env.LEADS_DB.prepare(
+       `INSERT INTO leads (created_at, time_ist, name, phone, email, interest, timezone, callback_window, source_url, location, ip)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+     ).bind(
+       leadPayload.timestamp,
+       leadPayload.timeIST,
+       leadPayload.name,
+       leadPayload.phone,
+       leadPayload.email,
+       leadPayload.interest,
+       leadPayload.timezone,
+       leadPayload.callbackWindow,
+       leadPayload.sourceUrl,
+       leadPayload.location,
+       leadPayload.ip
+     ).run().catch(() => {})
+   );
+ }
+
  // 1. Instant Telegram Bot Dispatch (Sub-second mobile push alert for sales team)
  const tgToken = env?.TELEGRAM_BOT_TOKEN;
  const tgChatId = env?.TELEGRAM_CHAT_ID;

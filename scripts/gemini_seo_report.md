@@ -1,14 +1,12 @@
 # Gemini API SEO Calibration Report
 
-- **Generated**: 2026-12-26 19:00 UTC
+- **Generated**: 2026-12-26 19:10 UTC
 - **Model**: `gemini-3.5-flash-lite`
 - **Pages Audited**: 8
 
-### Technical SEO & Search Quality Audit
-
-* **SERP CTR & Title Lengths:** Titles are well-optimized within 50–60 characters, but ensure price asterisks (`*`) and promotional urgency terms do not violate Google's automated snippet rewrite triggers; maintain consistency in brand-keyword positioning.
-* **Meta Descriptions:** Descriptions adhere to the 150–160 character sweet spot. However, ensure dynamic pricing snippets (`₹79L*`) map strictly to actual on-page pricing text to maintain snippet stability and user trust.
-* **Cannibalization & Keyword Focus:** Close title overlaps between `arcadia.html`, `index.html`, and `krisala-hiranandani-2-bhk-hinjewadi.html` risk internal keyword cannibalization. Clearly differentiate intent (e.g., transactional vs. master-directory) via explicit modifier targeting.
-* **Content Depth & Thin Content Risks:** Pages like `krisala-hiranandani-2-bhk-hinjewadi.html` (697 words) and `krisala-hiranandani-3-bhk-hinjewadi.html` (664 words) border on thin affiliate-style content. Expand these with distinct comparative floor-plan tables, localized infrastructure insights, and developer credentials.
-* **E-E-A-T & Google Helpful Content:** Prominently display MahaRERA registration numbers (`PR1260002500600`, etc.) in textual content near the H1 and within Schema markup to boost real estate entity trust and transparent authorship.
-* **Schema & Structured Data:** While schemas are present (3–5 per page), upgrade them from basic local business/webpage markup to explicit `RealEstateAgent`, `ApartmentComplex`, and `FAQPage` schema types with nested `Offer` data to capture rich snippets.
+* **Title & Meta Lengths:** `colosseum.html` title is 62 characters (slightly over the 60-character truncation limit); trim to prioritize primary pricing and keywords. All meta descriptions are well-optimized within the 140–160 character threshold.
+* **SERP CTR & Pricing Consistency:** Fix pricing discrepancies across pages (e.g., `index.html` and `arcadia.html` state ₹79L*, while `colosseum.html` lists ₹82.99L*). Align snippet pricing with the specific page landing focus to avoid user friction and bounce.
+* **Keyword Focus & Cannibalization:** Differentiate overlapping terms between `everland.html` and `everlyn.html` (missing from audit but implied) to prevent keyword cannibalization for Phase 1 vs. subsequent phases.
+* **E-E-A-T Compliance:** Prominently display MahaRERA registration numbers (e.g., *PR1260002500600*) in both meta descriptions and H1/sub-headers across all sub-pages to build institutional trust and regulatory transparency.
+* **Schema Markup Expansion:** Upgrade sub-pages from 3 schemas to 5 (matching `index.html`). Implement `RealEstateAgent`, `Place`, `Offer`, `FAQPage`, and `BreadcrumbList` uniformly to capture rich snippets.
+* **Helpful Content & Thin Content:** `krisala-hiranandani-3-bhk-hinjewadi.html` (664 words) and `krisala-hiranandani-2-bhk-hinjewadi.html` (697 words) risk thin-content flags; expand local transit, ROI, and comparative floor-plan insights to add unique value.

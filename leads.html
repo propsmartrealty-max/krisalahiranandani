@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Lead Inbox | Krisala Hiranandani Township</title>
+<meta name="robots" content="noindex, nofollow"/>
+<link href="/favicon.png" rel="icon" sizes="32x32" type="image/png"/>
+<link href="/apple-touch-icon.png" rel="apple-touch-icon" sizes="180x180"/>
+<style>
+  body { margin:0; font-family: system-ui, -apple-system, sans-serif; background:#090b10; color:#f3f4f6; padding:24px; }
+  .wrap { max-width:1200px; margin:0 auto; }
+  h1 { color:#dfc07b; margin:0 0 8px; font-size:1.6rem; }
+  .bar { display:flex; gap:10px; flex-wrap:wrap; margin:16px 0 20px; align-items:center; }
+  input { background:#111520; border:1px solid #333b4f; color:#fff; padding:10px 14px; border-radius:8px; min-width:260px; }
+  button, a.btn { background:#c5a059; color:#090b10; border:none; padding:10px 16px; border-radius:8px; font-weight:700; cursor:pointer; text-decoration:none; font-size:0.9rem; }
+  button.sec, a.sec { background:#1c2333; color:#e5e7eb; border:1px solid #333b4f; }
+  table { width:100%; border-collapse:collapse; background:#111520; border-radius:10px; overflow:hidden; font-size:0.86rem; }
+  th, td { padding:10px 12px; border-bottom:1px solid #1f2637; text-align:left; vertical-align:top; }
+  th { background:#161c2b; color:#dfc07b; font-weight:600; }
+  .status { color:#9ca3af; font-size:0.9rem; margin-bottom:12px; }
+</style>
+</head>
+<body>
+<main class="wrap" id="main-content">
+  <h1>Submitted Enquiries — Lead Vault</h1>
+  <p class="status" id="status">Enter your Lead Admin Token to load enquiries from Cloudflare D1.</p>
+  <div class="bar">
+    <input id="tokenInput" type="password" placeholder="Paste LEADS_ADMIN_TOKEN"/>
+    <button id="loadBtn" type="button">Load Leads</button>
+    <a id="csvBtn" class="btn sec" href="#" style="display:none;">Download CSV</a>
+  </div>
+  <div style="overflow-x:auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Time (IST)</th>
+          <th>Name</th>
+          <th>Phone</th>
+          <th>Email</th>
+          <th>Interest</th>
+          <th>Source URL</th>
+          <th>Location</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+  </div>
+</main>
+<script>
+const tokenEl = document.getElementById('tokenInput');
+const statusEl = document.getElementById('status');
+const tbody = document.getElementById('tbody');
+const csvBtn = document.getElementById('csvBtn');
+const saved = localStorage.getItem('kxh_leads_token') || '';
+if (saved) tokenEl.value = saved;
+
+async function loadLeads() {
+  const tok = tokenEl.value.trim();
+  if (!tok) { statusEl.textContent = 'Please enter your LEADS_ADMIN_TOKEN.'; return; }
+  localStorage.setItem('kxh_leads_token', tok);
+  statusEl.textContent = 'Loading leads...';
+  try {
+    const res = await fetch('/api/leads?limit=500', { headers: { 'Authorization': 'Bearer ' + tok } });
+    const data = await res.json();
+    if (!res.ok) { statusEl.textContent = 'Error: ' + (data.error || res.status); return; }
+    statusEl.textContent = `Showing ${data.count} submitted lead(s).`;
+    csvBtn.style.display = 'inline-block';
+    csvBtn.href = '/api/leads?format=csv&limit=1000&token=' + encodeURIComponent(tok);
+    tbody.innerHTML = '';
+    for (const l of (data.leads || [])) {
+      const tr = document.createElement('tr');
+      const cells = [l.id, l.time_ist || l.created_at, l.name, l.phone, l.email, l.interest, l.source_url, l.location];
+      for (const c of cells) {
+        const td = document.createElement('td');
+        td.textContent = c || '';
+        tr.appendChild(td);
+      }
+      tbody.appendChild(tr);
+    }
+  } catch (e) {
+    statusEl.textContent = 'Failed to fetch leads: ' + e.message;
+  }
+}
+document.getElementById('loadBtn').addEventListener('click', loadLeads);
+if (saved) loadLeads();
+</script>
+</body>
+</html>

@@ -151,6 +151,35 @@ tx.oncomplete = () => resolve(true);
 tx.onerror = () => resolve(false);
 });
 };
+async function submitLeadWithFallback(formDataOrObj) {
+const payload = {};
+if (formDataOrObj instanceof FormData) {
+formDataOrObj.forEach((v, k) => { payload[k] = typeof v === 'string' ? v : String(v); });
+} else if (formDataOrObj && typeof formDataOrObj === 'object') {
+Object.assign(payload, formDataOrObj);
+}
+if (!payload._source) payload._source = window.location.href;
+try {
+const res = await fetch('/api/lead', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+body: JSON.stringify(payload)
+});
+if (res.ok) return true;
+} catch (e) {}
+try {
+const fsRes = await fetch('https://formsubmit.co/ajax/propsmartrealty@gmail.com', {
+method: 'POST',
+headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+body: JSON.stringify({
+_subject: 'New Lead: ' + (payload.name || 'Buyer') + ' (' + (payload.phone || '') + ')',
+...payload
+})
+});
+if (fsRes.ok) return true;
+} catch (e) {}
+return false;
+}
 window.flushOfflineLeads = async function() {
 if (!navigator.onLine) return;
 const db = await openLeadDB();
@@ -162,12 +191,8 @@ getAllReq.onsuccess = async () => {
 const leads = getAllReq.result || [];
 for (const lead of leads) {
 try {
-const res = await fetch('/api/lead', {
-method: 'POST',
-headers: { 'Content-Type': 'application/json' },
-body: JSON.stringify(lead)
-});
-if (res.ok) {
+const ok = await submitLeadWithFallback(lead);
+if (ok) {
 const delTx = db.transaction(STORE_NAME, 'readwrite');
 delTx.objectStore(STORE_NAME).delete(lead.id);
 }
@@ -1077,17 +1102,9 @@ submitBtn.textContent = "Sending Report Link...";
 submitBtn.disabled = true;
 const formData = new FormData(exitForm);
 formData.append('_source', window.location.href);
-const rawAction = exitForm.getAttribute('action') || '';
-const targetUrl = rawAction.startsWith('/') ? rawAction : '/api/lead';
 try {
-const response = await fetch(targetUrl, {
-method: 'POST',
-body: formData,
-headers: {
-'Accept': 'application/json'
-}
-});
-if (response.ok) {
+const ok = await submitLeadWithFallback(formData);
+if (ok) {
 submitBtn.textContent = "Sent to " + phone;
 submitBtn.style.background = "#25D366";  submitBtn.style.color = "white";
 pushEnhancedLeadConversion('exit_intent_form', phone, '');
@@ -1432,11 +1449,8 @@ pushEnhancedLeadConversion(form.id || 'lead_enquiry_form', _gph, _gem);
 try {
 const formData = new FormData(form);
 formData.append('_source', window.location.href);
-const res = await fetch('/api/lead', {
-method: 'POST',
-body: formData
-});
-if (res.ok) {
+const ok = await submitLeadWithFallback(formData);
+if (ok) {
 e.preventDefault();
 window.location.href = '/thank-you';
 return;
@@ -1678,7 +1692,7 @@ fd.append('name', 'Aria Concierge Visitor');
 fd.append('phone', phone);
 fd.append('interest', `Aria Concierge Query: ${contextTopic || 'General Inquiry'}`);
 fd.append('_source', window.location.href);
-await fetch('/api/lead', { method: 'POST', body: fd });
+await submitLeadWithFallback(fd);
 } catch (err) {}
 });
 }
