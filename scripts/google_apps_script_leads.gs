@@ -55,7 +55,9 @@ function doPost(e) {
     // 1. Append to Google Sheet (if bound to a Sheet or SHEET_ID is set)
     let sheetLogged = false;
     let sheetError = '';
+    const lock = LockService.getScriptLock();
     try {
+      lock.waitLock(10000);
       const ss = getTargetSpreadsheet();
       if (ss) {
         let sheet = ss.getSheetByName(SHEET_NAME);
@@ -77,6 +79,8 @@ function doPost(e) {
       }
     } catch (e) {
       sheetError = String(e);
+    } finally {
+      try { lock.releaseLock(); } catch (_) {}
     }
 
     // 2. Instant Email to propsmartrealty@gmail.com
@@ -96,15 +100,28 @@ function doPost(e) {
       'IP: ' + ip
     ].join('\n');
 
-    MailApp.sendEmail({
-      to: LEAD_RECIPIENT,
-      subject: subject,
-      body: body,
-      replyTo: (email && email !== 'N/A' && email.indexOf('@') > -1) ? email : LEAD_RECIPIENT
-    });
+    let emailSent = false;
+    let emailError = '';
+    try {
+      MailApp.sendEmail({
+        to: LEAD_RECIPIENT,
+        subject: subject,
+        body: body,
+        replyTo: (email && email !== 'N/A' && email.indexOf('@') > -1) ? email : LEAD_RECIPIENT
+      });
+      emailSent = true;
+    } catch (mailErr) {
+      emailError = String(mailErr);
+    }
 
     return ContentService
-      .createTextOutput(JSON.stringify({ success: true, sheetLogged: sheetLogged, sheetError: sheetError || undefined }))
+      .createTextOutput(JSON.stringify({
+        success: sheetLogged || emailSent,
+        sheetLogged: sheetLogged,
+        emailSent: emailSent,
+        sheetError: sheetError || undefined,
+        emailError: emailError || undefined
+      }))
       .setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService
