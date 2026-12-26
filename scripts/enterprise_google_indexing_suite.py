@@ -144,6 +144,7 @@ CORE_PILLAR_PATHS = {
     "/west-pune-real-estate",
     "/east-south-central-pune-real-estate",
     "/della-township",
+    "/eleva-hiranandani-nagpur",
     "/hinjewadi-real-estate",
     "/explore",
     "/explore/hiranandani-marunji",

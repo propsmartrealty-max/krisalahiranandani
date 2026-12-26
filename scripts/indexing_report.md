@@ -1,5 +1,5 @@
 # Krisala Hiranandani Township — Enterprise Google Indexing Report
-**Generated:** 2026-12-26 19:10:28 UTC  
+**Generated:** 2026-12-26 19:20:59 UTC  
 **GSC Property:** `sc-domain:krisalahiranandanitownships.com`  
 **Mode:** `LIVE`  
 
@@ -9,12 +9,12 @@
 | `vivid-reality-419916` | `hiranandani@vivid-reality-419916.iam.gserviceaccount.com, krisalahiranandani@vivid-reality-419916.iam.gserviceaccount.com` | 0 / 190 | READY |
 
 ## 2. Ecosystem Coverage & Dispatch Telemetry
-- **Canonical Sitemap URLs Discovered:** 215
+- **Canonical Sitemap URLs Discovered:** 216
 - **URLs Inspected This Run:** 0
 - **Indexed (`PASS`):** 0 | **Not Indexed (`!= PASS`):** 0
 - **Rich Results `FAIL` Detected:** 0 | **Canonical Mismatches:** 0
 - **GSC Sitemaps Active:** 0 (Errors: 0, Warnings: 0)
 - **Google Indexing API `/batch`:** Submitted=0, 200 OK=0, 429=0, Errors=0
 - **Google WebSub Hub:** HTTP 204
-- **IndexNow Broadcast:** HTTP 200 (228 URLs)
+- **IndexNow Broadcast:** HTTP 200 (229 URLs)
 - **Cloudflare Edge Purge:** exit=0
