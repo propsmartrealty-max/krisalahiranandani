@@ -1,22 +1,9 @@
 {
   "version": 1,
   "include": [
-    "/*"
+    "/api/*",
+    "/mcp",
+    "/explore/*"
   ],
-  "exclude": [
-    "/public/*",
-    "/*.webp",
-    "/*.png",
-    "/*.jpg",
-    "/*.jpeg",
-    "/*.svg",
-    "/*.ico",
-    "/*.woff2",
-    "/*.css",
-    "/*.js",
-    "/*.xml",
-    "/*.txt",
-    "/*.kml",
-    "/*.geojson"
-  ]
+  "exclude": []
 }
