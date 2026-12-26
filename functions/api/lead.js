@@ -171,20 +171,64 @@ export async function onRequestPost(context) {
  );
  }
 
- // 4. Primary Email Dispatch via FormSubmit (Server-Side, Zero Frontend Exposure)
- const primaryEmail = env?.LEAD_EMAIL || 'prosmartrealty@gmail.com';
- const recipientList = Array.from(new Set([primaryEmail, 'propsmartrealty@gmail.com']));
+ // 4. Primary Email Dispatch to propsmartrealty@gmail.com
+ const primaryEmail = env?.LEAD_EMAIL || 'propsmartrealty@gmail.com';
+ const recipientList = Array.from(new Set(['propsmartrealty@gmail.com', primaryEmail]));
 
+ // 4a. Optional Resend API (100% reliable transactional email if RESEND_API_KEY is set)
+ if (env?.RESEND_API_KEY) {
+   dispatchTasks.push(
+     fetch('https://api.resend.com/emails', {
+       method: 'POST',
+       headers: {
+         'Authorization': `Bearer ${env.RESEND_API_KEY}`,
+         'Content-Type': 'application/json'
+       },
+       body: JSON.stringify({
+         from: env.RESEND_FROM || 'Krisala Hiranandani Leads <onboarding@resend.dev>',
+         to: recipientList,
+         subject: `New Lead: ${leadPayload.name} (${leadPayload.phone}) - ${leadPayload.interest}`,
+         text: [
+           `Name: ${leadPayload.name}`,
+           `Phone: ${leadPayload.phone}`,
+           `Email: ${leadPayload.email}`,
+           `Interest: ${leadPayload.interest}`,
+           `Time (IST): ${leadPayload.timeIST}`,
+           `Callback Window: ${leadPayload.callbackWindow}`,
+           `Timezone: ${leadPayload.timezone}`,
+           `Source URL: ${leadPayload.sourceUrl}`,
+           `Location: ${leadPayload.location}`,
+           `IP: ${leadPayload.ip}`
+         ].join('\n')
+       })
+     }).catch(() => {})
+   );
+ }
+
+ // 4b. Optional Email Webhook (e.g. Google Apps Script MailApp -> propsmartrealty@gmail.com)
+ if (env?.EMAIL_WEBHOOK_URL) {
+   dispatchTasks.push(
+     fetch(env.EMAIL_WEBHOOK_URL, {
+       method: 'POST',
+       headers: { 'Content-Type': 'application/json' },
+       body: JSON.stringify({ to: 'propsmartrealty@gmail.com', ...leadPayload })
+     }).catch(() => {})
+   );
+ }
+
+ // 4c. FormSubmit Dispatch (Server-Side with Origin/Referer)
  for (const recipient of recipientList) {
    dispatchTasks.push(
      fetch(`https://formsubmit.co/ajax/${recipient}`, {
        method: 'POST',
        headers: {
          'Content-Type': 'application/json',
-         'Accept': 'application/json'
+         'Accept': 'application/json',
+         'Origin': 'https://krisalahiranandanitownships.com',
+         'Referer': 'https://krisalahiranandanitownships.com/'
        },
        body: JSON.stringify({
-         _subject: `🏰 New Lead: ${leadPayload.name} (${leadPayload.phone}) - ${leadPayload.interest}`,
+         _subject: `New Lead: ${leadPayload.name} (${leadPayload.phone}) - ${leadPayload.interest}`,
          _replyto: leadPayload.email !== 'N/A' ? leadPayload.email : undefined,
          ...leadPayload
        })
