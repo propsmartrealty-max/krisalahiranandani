@@ -1,0 +1,18 @@
+{
+  "protocol": "poppy",
+  "version": "1.0",
+  "issuer": "https://krisalahiranandanitownships.com",
+  "name": "Krisala x Hiranandani Township Concierge Agent",
+  "description": "Official Personal Agent Protocol (PAP) discovery manifest for Krisala Hiranandani Township & Della Townships Pune.",
+  "endpoints": {
+    "mcp": "https://krisalahiranandanitownships.com/mcp",
+    "a2a": "https://krisalahiranandanitownships.com/.well-known/agent-card.json",
+    "acp": "https://krisalahiranandanitownships.com/.well-known/acp.json",
+    "openapi": "https://krisalahiranandanitownships.com/.well-known/openapi.json",
+    "lead": "https://krisalahiranandanitownships.com/api/lead"
+  },
+  "auth": {
+    "type": "none",
+    "oauth_metadata": "https://krisalahiranandanitownships.com/.well-known/oauth-authorization-server"
+  }
+}

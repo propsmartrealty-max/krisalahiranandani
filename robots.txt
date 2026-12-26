@@ -35,6 +35,10 @@ Allow: /.well-known/oauth-protected-resource
 Allow: /.well-known/oauth-authorization-server
 Allow: /.well-known/openid-configuration
 Allow: /.well-known/auth.md
+Allow: /.well-known/ard.json
+Allow: /.well-known/poppy.json
+Allow: /auth.md
+Agentmap: https://krisalahiranandanitownships.com/.well-known/ard.json
 Allow: /mcp
 Allow: /press-releases.json
 Allow: /favicon.ico
