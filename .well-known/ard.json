@@ -3,21 +3,36 @@
   "version": "1.0.0",
   "name": "Krisala x Hiranandani Township & Della Townships Pune",
   "base_url": "https://krisalahiranandanitownships.com",
-  "content_signals": {
-    "ai-train": "yes",
-    "search": "yes",
-    "ai-input": "yes"
-  },
-  "capabilities": {
-    "markdown_negotiation": true,
-    "llms_txt": "https://krisalahiranandanitownships.com/llms.txt",
-    "llms_full_txt": "https://krisalahiranandanitownships.com/llms-full.txt",
-    "openapi": "https://krisalahiranandanitownships.com/.well-known/openapi.json",
-    "mcp": "https://krisalahiranandanitownships.com/.well-known/mcp/server-card.json",
-    "a2a": "https://krisalahiranandanitownships.com/.well-known/agent-card.json",
-    "acp": "https://krisalahiranandanitownships.com/.well-known/acp.json",
-    "agent_skills": "https://krisalahiranandanitownships.com/.well-known/agent-skills/index.json",
-    "api_catalog": "https://krisalahiranandanitownships.com/.well-known/api-catalog",
-    "auth_md": "https://krisalahiranandanitownships.com/auth.md"
-  }
+  "entries": [
+    {
+      "id": "llms-txt",
+      "type": "llms-txt",
+      "url": "https://krisalahiranandanitownships.com/llms.txt",
+      "description": "Curated LLM canonical knowledge graph for Krisala Hiranandani Township & Della Townships Pune"
+    },
+    {
+      "id": "openapi",
+      "type": "openapi",
+      "url": "https://krisalahiranandanitownships.com/.well-known/openapi.json",
+      "description": "OpenAPI 3.1 specification for township pricing, configurations, and lead submission"
+    },
+    {
+      "id": "mcp",
+      "type": "mcp",
+      "url": "https://krisalahiranandanitownships.com/.well-known/mcp/server-card.json",
+      "description": "Model Context Protocol (MCP) server card and Streamable HTTP endpoint"
+    },
+    {
+      "id": "a2a",
+      "type": "a2a",
+      "url": "https://krisalahiranandanitownships.com/.well-known/agent-card.json",
+      "description": "Agent2Agent (A2A) discovery card"
+    },
+    {
+      "id": "acp",
+      "type": "acp",
+      "url": "https://krisalahiranandanitownships.com/.well-known/acp.json",
+      "description": "Agentic Commerce Protocol (ACP) discovery manifest"
+    }
+  ]
 }

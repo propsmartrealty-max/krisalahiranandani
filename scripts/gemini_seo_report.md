@@ -1,21 +1,14 @@
 # Gemini API SEO Calibration Report
 
-- **Generated**: 2026-12-26 18:53 UTC
+- **Generated**: 2026-12-26 19:00 UTC
 - **Model**: `gemini-3.5-flash-lite`
 - **Pages Audited**: 8
 
-### Technical SEO & Quality Audit: Krisala Hiranandani Township
+### Technical SEO & Search Quality Audit
 
-*   **Title & Meta Length Optimization:**
-    *   `index.html`: Title (61 chars) and description (156 chars) are well-optimized. Ensure the pipe character `|` doesn't trigger truncation on mobile SERPs.
-    *   `colosseum.html`: Description sits at 155 chars. Trim slightly (under 150 chars) to prevent trailing ellipses on desktop Google SERPs.
-    *   `krisala-hiranandani-3-bhk-hinjewadi.html`: Meta description (157 chars) exceeds the 155-character visual ceiling; condense starting price metrics.
-*   **SERP CTR & Keyword Targeting:**
-    *   Inconsistent pricing markers (`₹79L*` vs `₹82.99L*`) across pages (`index.html` vs `colosseum.html`) can confuse users; standardize starting price messaging if dynamic inventory allows.
-    *   Inject transactional modifiers ("Price Sheet", "Floor Plan") into sub-page descriptions to capture high-intent real estate queries and elevate CTR.
-*   **E-E-A-T & Quality Compliance:**
-    *   Prominently surface **MahaRERA registration numbers** (e.g., `PR1260002500600`) directly inside meta descriptions for high-trust sub-pages (`arcadia.html`, `everland.html`) to boost credibility.
-    *   Low word-count thin content risk: `everland.html` (759w), `krisala-hiranandani-north.html` (775w), and 2/3 BHK intent pages (~660w) require robust local infrastructure data to satisfy Helpful Content guidelines.
-*   **Schema & Architecture:**
-    *   Homepage schema count (5) is healthy, but sub-pages lag at 3. Standardize structured data universally across all 8 URLs to include `RealEstateAgent`, `Place`, and `Offer` schemas.
-    *   Ensure H1 tags closely mirror title tags (e.g., `arcadia.html` H1 is too divergent from its meta title) to maintain clear semantic relevance for crawlers.
+* **SERP CTR & Title Lengths:** Titles are well-optimized within 50–60 characters, but ensure price asterisks (`*`) and promotional urgency terms do not violate Google's automated snippet rewrite triggers; maintain consistency in brand-keyword positioning.
+* **Meta Descriptions:** Descriptions adhere to the 150–160 character sweet spot. However, ensure dynamic pricing snippets (`₹79L*`) map strictly to actual on-page pricing text to maintain snippet stability and user trust.
+* **Cannibalization & Keyword Focus:** Close title overlaps between `arcadia.html`, `index.html`, and `krisala-hiranandani-2-bhk-hinjewadi.html` risk internal keyword cannibalization. Clearly differentiate intent (e.g., transactional vs. master-directory) via explicit modifier targeting.
+* **Content Depth & Thin Content Risks:** Pages like `krisala-hiranandani-2-bhk-hinjewadi.html` (697 words) and `krisala-hiranandani-3-bhk-hinjewadi.html` (664 words) border on thin affiliate-style content. Expand these with distinct comparative floor-plan tables, localized infrastructure insights, and developer credentials.
+* **E-E-A-T & Google Helpful Content:** Prominently display MahaRERA registration numbers (`PR1260002500600`, etc.) in textual content near the H1 and within Schema markup to boost real estate entity trust and transparent authorship.
+* **Schema & Structured Data:** While schemas are present (3–5 per page), upgrade them from basic local business/webpage markup to explicit `RealEstateAgent`, `ApartmentComplex`, and `FAQPage` schema types with nested `Offer` data to capture rich snippets.
