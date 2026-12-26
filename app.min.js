@@ -1,3 +1,4 @@
+window.KXH_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxvp2bonzzBzzhQtg-mZJFJLJJ2c0I33wpdaBK1ADEVbz286ph5pbpU4Krxbp526YM/exec';
 if (window.top !== window.self) {
 try {
 if (window.top.location.hostname !== window.self.location.hostname) {
