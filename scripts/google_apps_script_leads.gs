@@ -16,7 +16,7 @@
  */
 
 const LEAD_RECIPIENT = 'propsmartrealty@gmail.com';
-const SHEET_ID = ''; // Optional: paste your Google Sheet ID from docs.google.com/spreadsheets/d/<ID>/edit if script is standalone
+const SHEET_ID = '1kNP3RxSj75xJIZRXKWYpxkGHOsPz8SgyOigoudQcIk0';
 const SHEET_NAME = 'Leads';
 
 function getTargetSpreadsheet() {
