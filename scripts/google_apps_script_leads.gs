@@ -40,21 +40,25 @@ function doPost(e) {
     const location = String(data.location || '').slice(0, 100);
     const ip = String(data.ip || '').slice(0, 60);
 
-    // 1. Append to Google Sheet
-    const ss = SpreadsheetApp.getActiveSpreadsheet();
-    let sheet = ss.getSheetByName(SHEET_NAME);
-    if (!sheet) {
-      sheet = ss.insertSheet(SHEET_NAME);
-      sheet.appendRow([
-        'Time (IST)', 'Name', 'Phone', 'Email', 'Interest',
-        'Callback Window', 'Timezone', 'Source URL', 'Location', 'IP'
-      ]);
-      sheet.setFrozenRows(1);
-    }
-    sheet.appendRow([
-      data.timeIST || nowIst, name, phone, email, interest,
-      callbackWindow, timezone, sourceUrl, location, ip
-    ]);
+    // 1. Append to Google Sheet (if bound to a Sheet or SHEET_ID is set)
+    try {
+      const ss = SpreadsheetApp.getActiveSpreadsheet();
+      if (ss) {
+        let sheet = ss.getSheetByName(SHEET_NAME);
+        if (!sheet) {
+          sheet = ss.insertSheet(SHEET_NAME);
+          sheet.appendRow([
+            'Time (IST)', 'Name', 'Phone', 'Email', 'Interest',
+            'Callback Window', 'Timezone', 'Source URL', 'Location', 'IP'
+          ]);
+          sheet.setFrozenRows(1);
+        }
+        sheet.appendRow([
+          data.timeIST || nowIst, name, phone, email, interest,
+          callbackWindow, timezone, sourceUrl, location, ip
+        ]);
+      }
+    } catch (sheetErr) {}
 
     // 2. Instant Email to propsmartrealty@gmail.com
     const subject = 'New Lead: ' + name + ' (' + phone + ') - ' + interest;
