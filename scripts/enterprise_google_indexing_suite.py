@@ -143,7 +143,7 @@ CORE_PILLAR_PATHS = {
     "/pune-micro-markets",
     "/west-pune-real-estate",
     "/east-south-central-pune-real-estate",
-    "/della-maharashtra-townships",
+    "/della-township",
     "/hinjewadi-real-estate",
     "/explore",
     "/explore/hiranandani-marunji",

@@ -64,7 +64,7 @@ CORE_PAGES = [
     ("/pune-micro-markets", "0.95", "weekly", "/public/township_grand/krisala_hiranandani_grand_entrance_hero.webp", "Pune Real Estate 73 Micro-Markets Directory 2026"),
     ("/west-pune-real-estate", "0.92", "weekly", "/public/everlyn/hero/hero_main_hq.webp", "West Pune and PCMC Real Estate Guide 2026"),
     ("/east-south-central-pune-real-estate", "0.90", "weekly", "/public/township_grand/krisala_hiranandani_legacy_hero.webp", "East Central and South Pune vs West Pune Real Estate 2026"),
-    ("/della-maharashtra-townships", "0.92", "weekly", "/public/della_racecourse/della_pune_entrance_grand_gate.webp", "Della Maharashtra Townships and Resorts Status Guide"),
+    ("/della-township", "0.92", "weekly", "/public/della_racecourse/della_pune_entrance_grand_gate.webp", "Della Township Status Guide"),
     ("/hinjewadi-real-estate", "0.90", "daily", "/public/della_racecourse/della_pune_entrance_grand_gate.webp", "Hinjewadi Real Estate 2026 Micro-Market Handbook"),
     ("/north-hinjewadi", "0.85", "weekly", "/public/township_grand/krisala_hiranandani_grand_entrance_hero.webp", "North Hinjewadi Darumbre Growth Corridor Guide"),
     ("/neighborhood", "0.85", "weekly", "/public/everlyn/hero/hero_main_hq.webp", "Hinjewadi & West Pune Neighborhood Guide"),
