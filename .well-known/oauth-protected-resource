@@ -1,0 +1,16 @@
+{
+  "resource": "https://krisalahiranandanitownships.com",
+  "authorization_servers": [
+    "https://krisalahiranandanitownships.com"
+  ],
+  "bearer_methods_supported": [
+    "header"
+  ],
+  "scopes_supported": [
+    "read:township",
+    "read:pricing",
+    "read:availability",
+    "write:lead"
+  ],
+  "resource_documentation": "https://krisalahiranandanitownships.com/llms.txt"
+}

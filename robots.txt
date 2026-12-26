@@ -31,6 +31,10 @@ Allow: /.well-known/agent-skills/index.json
 Allow: /.well-known/acp.json
 Allow: /.well-known/agent-card.json
 Allow: /.well-known/http-message-signatures-directory
+Allow: /.well-known/oauth-protected-resource
+Allow: /.well-known/oauth-authorization-server
+Allow: /.well-known/openid-configuration
+Allow: /.well-known/auth.md
 Allow: /mcp
 Allow: /press-releases.json
 Allow: /favicon.ico
@@ -378,6 +382,24 @@ User-agent: KagiBot
 Allow: /
 
 User-agent: Omgilibot
+Allow: /
+
+User-agent: Operator
+Allow: /
+
+User-agent: Google-NotebookLM
+Allow: /
+
+User-agent: FirecrawlAgent
+Allow: /
+
+User-agent: JinaReader
+Allow: /
+
+User-agent: Manus
+Allow: /
+
+User-agent: Devin
 Allow: /
 
 # ------------------------------------------------------------------------------

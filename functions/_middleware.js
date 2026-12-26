@@ -140,6 +140,15 @@ const WHITELISTED_CRAWLERS = [
  'tavilybot',
  'ccbot',
  'diffbot',
+ 'operator',
+ 'firecrawlagent',
+ 'jinareader',
+ 'manus',
+ 'devin',
+ 'ai2bot',
+ 'phindbot',
+ 'kagibot',
+ 'duckassistbot',
 
  // 4. SEO, Link Indexing & Technical Audit Crawlers
  'ahrefsbot',

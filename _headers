@@ -23,14 +23,10 @@
 
 # HTML Documents: Sub-15ms Edge Micro-Caching with Stale-While-Revalidate
 /*.html
-  Cache-Control: public, max-age=0, s-maxage=86400, stale-while-revalidate=604800
-  Cloudflare-CDN-Cache-Control: max-age=86400, stale-while-revalidate=604800
-  CDN-Cache-Control: max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=0, must-revalidate
 
 /
-  Cache-Control: public, max-age=0, s-maxage=86400, stale-while-revalidate=604800
-  Cloudflare-CDN-Cache-Control: max-age=86400, stale-while-revalidate=604800
-  CDN-Cache-Control: max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=0, must-revalidate
 
 # Service Worker: Never stale, immediate update
 /sw.js
@@ -262,16 +258,12 @@
 
 /della-racecourse
   Cache-Tag: kxh-township, kxh-html, kxh-della, kxh-racecourse, kxh-seo
-  Cache-Control: public, max-age=0, s-maxage=86400, stale-while-revalidate=604800
-  Cloudflare-CDN-Cache-Control: max-age=86400, stale-while-revalidate=604800
-  CDN-Cache-Control: max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=0, must-revalidate
   X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
 
 /della-racecourse-pune
   Cache-Tag: kxh-township, kxh-html, kxh-della, kxh-racecourse, kxh-seo
-  Cache-Control: public, max-age=0, s-maxage=86400, stale-while-revalidate=604800
-  Cloudflare-CDN-Cache-Control: max-age=86400, stale-while-revalidate=604800
-  CDN-Cache-Control: max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=0, must-revalidate
   X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
   Cache-Tag: kxh-township, kxh-html, kxh-della
   Cache-Control: public, max-age=0, must-revalidate
@@ -316,9 +308,7 @@
 
 # Google Web Stories Suite (AMP Fast-Indexing)
 /stories/*
-  Cache-Control: public, max-age=0, s-maxage=86400, stale-while-revalidate=604800
-  Cloudflare-CDN-Cache-Control: max-age=86400, stale-while-revalidate=604800
-  CDN-Cache-Control: max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=0, must-revalidate
   Cache-Tag: kxh-stories, kxh-amp, kxh-google-stories
   X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
 
@@ -329,9 +319,7 @@
 
 # Google Articles & Research Hub Pages
 /blog/*
-  Cache-Control: public, max-age=0, s-maxage=86400, stale-while-revalidate=604800
-  Cloudflare-CDN-Cache-Control: max-age=86400, stale-while-revalidate=604800
-  CDN-Cache-Control: max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=0, must-revalidate
   Cache-Tag: kxh-blog, kxh-articles, kxh-news, kxh-research
   X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
 
@@ -371,30 +359,22 @@
 # High Authority Keyword Dominance Hubs
 /hiranandani-pune
   Cache-Tag: kxh-township, kxh-html, kxh-pune, kxh-seo
-  Cache-Control: public, max-age=0, s-maxage=86400, stale-while-revalidate=604800
-  Cloudflare-CDN-Cache-Control: max-age=86400, stale-while-revalidate=604800
-  CDN-Cache-Control: max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=0, must-revalidate
   X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
 
 /hiranandani-price-list-2026
   Cache-Tag: kxh-township, kxh-html, kxh-pricing, kxh-seo
-  Cache-Control: public, max-age=0, s-maxage=86400, stale-while-revalidate=604800
-  Cloudflare-CDN-Cache-Control: max-age=86400, stale-while-revalidate=604800
-  CDN-Cache-Control: max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=0, must-revalidate
   X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
 
 /site-address
   Cache-Tag: kxh-township, kxh-html, kxh-geo, kxh-seo
-  Cache-Control: public, max-age=0, s-maxage=86400, stale-while-revalidate=604800
-  Cloudflare-CDN-Cache-Control: max-age=86400, stale-while-revalidate=604800
-  CDN-Cache-Control: max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=0, must-revalidate
   X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
 
 /compare/*
   Cache-Tag: kxh-township, kxh-html, kxh-compare, kxh-seo
-  Cache-Control: public, max-age=0, s-maxage=86400, stale-while-revalidate=604800
-  Cloudflare-CDN-Cache-Control: max-age=86400, stale-while-revalidate=604800
-  CDN-Cache-Control: max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=0, must-revalidate
   X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
 
 # Universal AI Bots, LLM Grounding & PR Syndication Feeds
@@ -543,44 +523,32 @@
 
 /reviews
   Cache-Tag: kxh-township, kxh-html, kxh-reviews, kxh-seo
-  Cache-Control: public, max-age=0, s-maxage=86400, stale-while-revalidate=604800
-  Cloudflare-CDN-Cache-Control: max-age=86400, stale-while-revalidate=604800
-  CDN-Cache-Control: max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=0, must-revalidate
   X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
 
 /floor-plans
   Cache-Tag: kxh-township, kxh-html, kxh-floorplans, kxh-seo
-  Cache-Control: public, max-age=0, s-maxage=86400, stale-while-revalidate=604800
-  Cloudflare-CDN-Cache-Control: max-age=86400, stale-while-revalidate=604800
-  CDN-Cache-Control: max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=0, must-revalidate
   X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
 
 /construction-status
   Cache-Tag: kxh-township, kxh-html, kxh-construction, kxh-seo
-  Cache-Control: public, max-age=0, s-maxage=86400, stale-while-revalidate=604800
-  Cloudflare-CDN-Cache-Control: max-age=86400, stale-while-revalidate=604800
-  CDN-Cache-Control: max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=0, must-revalidate
   X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
 
 /north-hinjewadi
   Cache-Tag: kxh-township, kxh-html, kxh-geo, kxh-seo
-  Cache-Control: public, max-age=0, s-maxage=86400, stale-while-revalidate=604800
-  Cloudflare-CDN-Cache-Control: max-age=86400, stale-while-revalidate=604800
-  CDN-Cache-Control: max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=0, must-revalidate
   X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
 
 /explore/*
   Cache-Tag: kxh-township, kxh-html, kxh-explore, kxh-seo
-  Cache-Control: public, max-age=0, s-maxage=86400, stale-while-revalidate=604800
-  Cloudflare-CDN-Cache-Control: max-age=86400, stale-while-revalidate=604800
-  CDN-Cache-Control: max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=0, must-revalidate
   X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
 
 /nri/*
   Cache-Tag: kxh-township, kxh-html, kxh-nri, kxh-global, kxh-seo
-  Cache-Control: public, max-age=0, s-maxage=86400, stale-while-revalidate=604800
-  Cloudflare-CDN-Cache-Control: max-age=86400, stale-while-revalidate=604800
-  CDN-Cache-Control: max-age=86400, stale-while-revalidate=604800
+  Cache-Control: public, max-age=0, must-revalidate
   X-Robots-Tag: index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1
 
 
@@ -590,3 +558,27 @@
 
 
 
+
+/.well-known/oauth-protected-resource
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cross-Origin-Resource-Policy: cross-origin
+  Cache-Control: public, max-age=3600
+
+/.well-known/oauth-authorization-server
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cross-Origin-Resource-Policy: cross-origin
+  Cache-Control: public, max-age=3600
+
+/.well-known/openid-configuration
+  Content-Type: application/json; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cross-Origin-Resource-Policy: cross-origin
+  Cache-Control: public, max-age=3600
+
+/.well-known/auth.md
+  Content-Type: text/markdown; charset=utf-8
+  Access-Control-Allow-Origin: *
+  Cross-Origin-Resource-Policy: cross-origin
+  Cache-Control: public, max-age=3600
