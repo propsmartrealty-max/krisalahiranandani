@@ -16,11 +16,23 @@
  */
 
 const LEAD_RECIPIENT = 'propsmartrealty@gmail.com';
+const SHEET_ID = ''; // Optional: paste your Google Sheet ID from docs.google.com/spreadsheets/d/<ID>/edit if script is standalone
 const SHEET_NAME = 'Leads';
 
+function getTargetSpreadsheet() {
+  if (SHEET_ID && SHEET_ID.trim()) {
+    return SpreadsheetApp.openById(SHEET_ID.trim());
+  }
+  return SpreadsheetApp.getActiveSpreadsheet();
+}
+
 function doGet() {
+  let sheetBound = false;
+  try {
+    sheetBound = Boolean(getTargetSpreadsheet());
+  } catch (e) {}
   return ContentService
-    .createTextOutput(JSON.stringify({ status: 'ok', service: 'krisala-hiranandani-leads-gas' }))
+    .createTextOutput(JSON.stringify({ status: 'ok', service: 'krisala-hiranandani-leads-gas', sheetBound: sheetBound }))
     .setMimeType(ContentService.MimeType.JSON);
 }
 
@@ -41,8 +53,10 @@ function doPost(e) {
     const ip = String(data.ip || '').slice(0, 60);
 
     // 1. Append to Google Sheet (if bound to a Sheet or SHEET_ID is set)
+    let sheetLogged = false;
+    let sheetError = '';
     try {
-      const ss = SpreadsheetApp.getActiveSpreadsheet();
+      const ss = getTargetSpreadsheet();
       if (ss) {
         let sheet = ss.getSheetByName(SHEET_NAME);
         if (!sheet) {
@@ -57,8 +71,13 @@ function doPost(e) {
           data.timeIST || nowIst, name, phone, email, interest,
           callbackWindow, timezone, sourceUrl, location, ip
         ]);
+        sheetLogged = true;
+      } else {
+        sheetError = 'No bound sheet and SHEET_ID is empty';
       }
-    } catch (sheetErr) {}
+    } catch (e) {
+      sheetError = String(e);
+    }
 
     // 2. Instant Email to propsmartrealty@gmail.com
     const subject = 'New Lead: ' + name + ' (' + phone + ') - ' + interest;
@@ -85,7 +104,7 @@ function doPost(e) {
     });
 
     return ContentService
-      .createTextOutput(JSON.stringify({ success: true }))
+      .createTextOutput(JSON.stringify({ success: true, sheetLogged: sheetLogged, sheetError: sheetError || undefined }))
       .setMimeType(ContentService.MimeType.JSON);
   } catch (err) {
     return ContentService
