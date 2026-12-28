@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 """
-Gemini API SEO & Content Calibration Engine
-Uses Google Gemini API (gemini-2.5-flash) to audit key landing pages for
-E-E-A-T, Google Helpful Content compliance, entity clarity, and SERP CTR.
+Gemini API SEO & Live Google Web Search Grounding Calibration Engine
+Uses Google Gemini API with Google Search Grounding (`google_search` tool) to:
+1. Benchmark live Google SERP visibility & competitor entities across Krisala x Hiranandani,
+   Della Townships Pune, Eleva by Hiranandani Nagpur, and Pune Real Estate.
+2. Audit core landing pages for E-E-A-T, Google Helpful Content compliance, and SERP CTR.
 Reads GEMINI_API_KEY from environment or .env (never hardcoded).
 """
 
@@ -19,19 +21,32 @@ import requests
 ROOT = Path(__file__).resolve().parent.parent
 REPORT_PATH = ROOT / "scripts" / "gemini_seo_report.md"
 GEMINI_MODEL = os.getenv("GEMINI_MODEL", "gemini-3.5-flash-lite")
-GEMINI_ENDPOINT = (
-    f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
-)
+FALLBACK_MODEL = "gemini-3.5-flash-lite"
 
 TARGET_PAGES = [
     "index.html",
     "krisala-hiranandani-township-hinjewadi-north.html",
     "della-townships-pune.html",
+    "della-township.html",
+    "della-racecourse.html",
+    "eleva-hiranandani-nagpur.html",
+    "pune-real-estate.html",
+    "pune-micro-markets.html",
+    "west-pune-real-estate.html",
     "everland.html",
-    "colosseum.html",
+    "everlyn.html",
     "arcadia.html",
+    "icon.html",
+    "colosseum.html",
     "krisala-hiranandani-2-bhk-hinjewadi.html",
     "krisala-hiranandani-3-bhk-hinjewadi.html",
+]
+
+SERP_MONITOR_QUERIES = [
+    "Krisala Hiranandani Township North Hinjawadi Pune",
+    "Della Townships Pune Della Racecourse Hinjewadi",
+    "Eleva by Hiranandani Nagpur Krisala",
+    "Pune real estate Hinjewadi North integrated townships 2026",
 ]
 
 
@@ -56,6 +71,10 @@ def extract_page_summary(rel_path: str) -> dict:
         r'<meta[^>]+name=["\']description["\'][^>]+content=["\']([^"\']*)["\']',
         raw,
         re.I,
+    ) or re.search(
+        r'<meta[^>]+content=["\']([^"\']*)["\'][^>]+name=["\']description["\']',
+        raw,
+        re.I,
     )
     h1m = re.search(r"<h1[^>]*>(.*?)</h1>", raw, re.S | re.I)
     body_m = re.search(r"<body[^>]*>(.*)</body>", raw, re.S | re.I)
@@ -73,30 +92,56 @@ def extract_page_summary(rel_path: str) -> dict:
     }
 
 
-def call_gemini(api_key: str, summaries: list) -> str:
-    prompt = (
-        "You are a Principal Technical SEO & Google Search Quality Rater.\n"
-        "Audit the following JSON metadata summary of core pages for Krisala Hiranandani Township "
-        "(Hinjewadi North, Pune). Identify any SERP CTR, title/meta length, E-E-A-T, schema, or "
-        "keyword-focus improvements concisely in Markdown bullet points (max 25 lines). "
-        "Ensure all recommendations remain strictly compliant with Google Helpful Content and spam policies.\n\n"
-        + json.dumps(summaries, indent=2, ensure_ascii=False)
-    )
-    res = requests.post(
-        GEMINI_ENDPOINT,
-        params={"key": api_key},
-        json={"contents": [{"parts": [{"text": prompt}]}]},
-        timeout=45,
-    )
+def _post_gemini(api_key: str, model: str, payload: dict) -> dict:
+    endpoint = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+    res = requests.post(endpoint, params={"key": api_key}, json=payload, timeout=60)
     res.raise_for_status()
-    data = res.json()
-    return (
-        data.get("candidates", [{}])[0]
-        .get("content", {})
-        .get("parts", [{}])[0]
-        .get("text", "")
-        .strip()
-    )
+    return res.json()
+
+
+def call_gemini_grounded(api_key: str, prompt: str, use_search: bool = True) -> tuple:
+    payload = {"contents": [{"parts": [{"text": prompt}]}]}
+    if use_search:
+        payload["tools"] = [{"google_search": {}}]
+
+    models_to_try = [GEMINI_MODEL, "gemini-flash-latest", "gemini-flash-lite-latest"]
+    # Deduplicate preserving order
+    models_to_try = list(dict.fromkeys(models_to_try))
+
+    last_err = None
+    data = None
+    used_model = GEMINI_MODEL
+    search_used = use_search
+    for m in models_to_try:
+        try:
+            data = _post_gemini(api_key, m, payload)
+            used_model = m
+            break
+        except Exception as exc:
+            last_err = exc
+    if data is None and use_search:
+        # Fallback cleanly without search tool if grounded search is unavailable
+        payload.pop("tools", None)
+        search_used = False
+        data = _post_gemini(api_key, models_to_try[-1], payload)
+        used_model = models_to_try[-1]
+    elif data is None:
+        raise last_err
+
+    cand = data.get("candidates", [{}])[0]
+    parts = cand.get("content", {}).get("parts", [])
+    text = "\n".join(p.get("text", "") for p in parts if p.get("text")).strip()
+    meta = cand.get("groundingMetadata", {}) or {}
+    queries = meta.get("webSearchQueries", []) or []
+    chunks = [
+        {
+            "title": c.get("web", {}).get("title", ""),
+            "uri": c.get("web", {}).get("uri", ""),
+        }
+        for c in (meta.get("groundingChunks", []) or [])
+        if c.get("web", {}).get("uri")
+    ]
+    return text, used_model, search_used, queries, chunks
 
 
 def main() -> int:
@@ -110,20 +155,50 @@ def main() -> int:
         return 0
 
     try:
-        analysis = call_gemini(api_key, summaries)
+        serp_prompt = (
+            "Use Google Search to check live search results, MahaRERA/project disclosures, and top-ranking pages for:\n"
+            + "\n".join(f"- {q}" for q in SERP_MONITOR_QUERIES)
+            + "\n\nSummarize key live SERP competitors, verified facts/disclaimers, and top content gaps for "
+              "krisalahiranandanitownships.com concisely in Markdown bullets (max 25 lines)."
+        )
+        serp_text, used_model, search_used, web_queries, sources = call_gemini_grounded(
+            api_key, serp_prompt, use_search=True
+        )
+
+        audit_prompt = (
+            "You are a Principal Technical SEO & Google Search Quality Rater.\n"
+            "Audit the following JSON metadata summary of core entity pages for Krisala Hiranandani Township, "
+            "Della Townships Pune, Eleva by Hiranandani Nagpur, and Pune Real Estate. "
+            "Identify any SERP CTR, title/meta length, E-E-A-T, schema, or Helpful Content improvements "
+            "concisely in Markdown bullet points (max 25 lines). Keep all recommendations strictly compliant "
+            "with Google Helpful Content and anti-spam policies.\n\n"
+            + json.dumps(summaries, indent=2, ensure_ascii=False)
+        )
+        audit_text, _, _, _, _ = call_gemini_grounded(api_key, audit_prompt, use_search=False)
     except Exception as exc:
         print(f"[GEMINI] Live audit skipped due to API error: {exc}")
         return 0
 
+    sources_md = "\n".join(
+        f"- [{s['title'] or s['uri']}]({s['uri']})" for s in sources[:12]
+    ) or "- No grounding chunks returned."
+
     report = (
-        f"# Gemini API SEO Calibration Report\n\n"
+        f"# Gemini API Live Web Search & SEO Calibration Report\n\n"
         f"- **Generated**: {now}\n"
-        f"- **Model**: `{GEMINI_MODEL}`\n"
+        f"- **Model**: `{used_model}`\n"
+        f"- **Google Search Grounding**: `{'enabled' if search_used else 'fallback-off'}`\n"
+        f"- **Web Search Queries Executed**: `{len(web_queries)}` ({', '.join(web_queries[:6])})\n"
         f"- **Pages Audited**: {len(summaries)}\n\n"
-        f"{analysis}\n"
+        f"## 1. Live Google Search Grounding Intelligence\n\n{serp_text}\n\n"
+        f"### Grounded Web Sources\n{sources_md}\n\n"
+        f"## 2. On-Page Metadata & E-E-A-T Calibration Audit\n\n{audit_text}\n"
     )
     REPORT_PATH.write_text(report, encoding="utf-8")
-    print(f"[GEMINI] Saved SEO calibration report to {REPORT_PATH}")
+    print(
+        f"[GEMINI] Saved grounded SEO report to {REPORT_PATH} "
+        f"(model={used_model}, search_grounding={search_used}, queries={len(web_queries)}, sources={len(sources)})"
+    )
     return 0
 
 
