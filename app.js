@@ -930,8 +930,20 @@ overlay.innerHTML = `
 <input type="hidden" name="_subject" value="Exit Intent Pre-Launch Inquiry">
 <input type="hidden" name="_source" value="${window.location.href}">
 <input type="hidden" name="_honey" style="display:none">
+<div class="form-group" style="margin-bottom:10px;">
+<input type="text" name="name" placeholder="Full Name *" required style="width:100%; padding:12px 16px; border-radius:8px; border:1px solid rgba(197,160,89,0.3); background:rgba(255,255,255,0.05); color:#fff; font-size:0.95rem; outline:none;">
+</div>
+<div class="form-group" style="margin-bottom:10px;">
+<input type="tel" name="phone" placeholder="Enter Mobile Number for Instant WhatsApp PDF *" required style="width:100%; padding:12px 16px; border-radius:8px; border:1px solid rgba(197,160,89,0.3); background:rgba(255,255,255,0.05); color:#fff; font-size:0.95rem; outline:none;">
+</div>
 <div class="form-group" style="margin-bottom:14px;">
-<input type="tel" name="phone" placeholder="Enter Mobile Number for Instant WhatsApp PDF *" required style="width:100%; padding:14px 18px; border-radius:8px; border:1px solid rgba(197,160,89,0.3); background:rgba(255,255,255,0.05); color:#fff; font-size:1rem; outline:none;">
+<select name="configuration" required style="width:100%; padding:12px 16px; border-radius:8px; border:1px solid rgba(197,160,89,0.3); background:#0c0e14; color:#fff; font-size:0.95rem; outline:none;">
+<option value="" disabled selected>Select Configuration (2 BHK / 3 BHK / 4 BHK / Della) *</option>
+<option value="2 BHK">2 BHK Residences</option>
+<option value="3 BHK">3 BHK Luxury Residences</option>
+<option value="4 BHK">4 BHK &amp; Sky Duplexes</option>
+<option value="Della">Della Townships &amp; Villa Plots</option>
+</select>
 </div>
 <button type="submit" class="btn-primary w-100" style="width:100%; padding:14px; font-weight:600;">
 <i class="ph ph-whatsapp-logo"></i>&nbsp; Send Cost Sheet via WhatsApp
@@ -1685,9 +1697,17 @@ promptDiv.innerHTML = `
 <div style="font-size:0.8rem; font-weight:600; color:var(--gold-light); margin-bottom:8px;">
 📲 Receive Verified PDF Docket &amp; Floorplans on WhatsApp:
 </div>
-<form class="aria-lead-mini-form" style="display:flex; gap:6px;">
-<input type="tel" placeholder="Enter Mobile Number" required style="flex:1; background:rgba(0,0,0,0.5); border:1px solid rgba(197,160,89,0.3); color:#fff; padding:6px 10px; border-radius:6px; font-size:0.8rem; outline:none;">
-<button type="submit" style="background:linear-gradient(135deg, var(--gold-primary), #9e7d3b); color:#050608; border:none; padding:6px 12px; border-radius:6px; font-weight:700; font-size:0.78rem; cursor:pointer;">Send</button>
+<form class="aria-lead-mini-form" style="display:flex; flex-direction:column; gap:6px;">
+<input type="text" name="name" placeholder="Full Name *" required style="background:rgba(0,0,0,0.5); border:1px solid rgba(197,160,89,0.3); color:#fff; padding:6px 10px; border-radius:6px; font-size:0.8rem; outline:none;">
+<input type="tel" name="phone" placeholder="Enter Mobile Number *" required style="background:rgba(0,0,0,0.5); border:1px solid rgba(197,160,89,0.3); color:#fff; padding:6px 10px; border-radius:6px; font-size:0.8rem; outline:none;">
+<select name="configuration" required style="background:#0c0e14; border:1px solid rgba(197,160,89,0.3); color:#fff; padding:6px 10px; border-radius:6px; font-size:0.8rem; outline:none;">
+<option value="" disabled selected>2 BHK / 3 BHK / 4 BHK / Della *</option>
+<option value="2 BHK">2 BHK Residences</option>
+<option value="3 BHK">3 BHK Luxury Residences</option>
+<option value="4 BHK">4 BHK &amp; Sky Duplexes</option>
+<option value="Della">Della Townships &amp; Villa Plots</option>
+</select>
+<button type="submit" style="background:linear-gradient(135deg, var(--gold-primary), #9e7d3b); color:#050608; border:none; padding:7px 12px; border-radius:6px; font-weight:700; font-size:0.78rem; cursor:pointer;">Send</button>
 </form>
 `;
 msgBody.appendChild(promptDiv);
@@ -1695,15 +1715,20 @@ msgBody.scrollTop = msgBody.scrollHeight;
 const form = promptDiv.querySelector('form');
 form.addEventListener('submit', async (e) => {
 e.preventDefault();
-const phoneInput = form.querySelector('input');
-const phone = phoneInput.value.trim();
+const nameInput = form.querySelector('input[name="name"]');
+const phoneInput = form.querySelector('input[name="phone"]');
+const cfgSelect = form.querySelector('select[name="configuration"]');
+const buyerName = (nameInput ? nameInput.value.trim() : '') || 'Aria Concierge Visitor';
+const phone = phoneInput ? phoneInput.value.trim() : '';
+const cfg = cfgSelect ? cfgSelect.value : 'General Inquiry';
 if (!phone) return;
 form.innerHTML = '<span style="color:#10b981; font-size:0.8rem;"><i class="ph ph-check-circle"></i> Sent! Senior Manager connecting via WhatsApp.</span>';
 try {
 const fd = new FormData();
-fd.append('name', 'Aria Concierge Visitor');
+fd.append('name', buyerName);
 fd.append('phone', phone);
-fd.append('interest', `Aria Concierge Query: ${contextTopic || 'General Inquiry'}`);
+fd.append('configuration', cfg);
+fd.append('interest', `${cfg} (${contextTopic || 'Aria Concierge'})`);
 fd.append('_source', window.location.href);
 await submitLeadWithFallback(fd);
 } catch (err) {}
