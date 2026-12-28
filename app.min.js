@@ -799,6 +799,7 @@ if (quizTriggers.length > 0) {
 quizTriggers.forEach(btn => btn.addEventListener('click', openQuiz));
 }
 if (leadForm) {
+leadForm.dataset.kxhBound = '1';
 leadForm.addEventListener('submit', async (e) => {
 e.preventDefault();
 const honeyInput = leadForm.querySelector('input[name="_honey"]');
@@ -822,15 +823,10 @@ const originalText = submitBtn.textContent;
 submitBtn.textContent = 'Registering Priority Access...';
 submitBtn.disabled = true;
 const formData = new FormData(leadForm);
+formData.append('_source', window.location.href);
 try {
-const response = await fetch(leadForm.action, {
-method: 'POST',
-body: formData,
-headers: {
-'Accept': 'application/json'
-}
-});
-if (response.ok) {
+const ok = await submitLeadWithFallback(formData);
+if (ok) {
 submitBtn.textContent = 'Enquiry Received!';
 submitBtn.style.background = '#28a745';
 submitBtn.style.color = 'white';
@@ -1104,6 +1100,7 @@ article.style.display = 'none';
 }
 const exitForm = document.getElementById('exitForm');
 if (exitForm) {
+exitForm.dataset.kxhBound = '1';
 exitForm.addEventListener('submit', async (e) => {
 e.preventDefault();
 const honeyInput = exitForm.querySelector('input[name="_honey"]');
@@ -1461,6 +1458,8 @@ waLink.href = `https://wa.me/917744009295?text=${encoded}`;
 })();
 (function initEdgeLeadSubmission() {
 document.querySelectorAll('form.enquiry-form, form#leadForm, form#exitForm, form#enquiryForm, form#dellaMasterForm, form.modal-form').forEach(form => {
+if (form.dataset.kxhBound) return;
+form.dataset.kxhBound = '1';
 form.addEventListener('submit', async (e) => {
 const btn = form.querySelector('button[type="submit"]');
 const origText = btn ? btn.innerHTML : '';
