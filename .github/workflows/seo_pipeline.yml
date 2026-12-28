@@ -37,6 +37,7 @@ jobs:
       - name: Gemini API SEO Calibration Audit
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: |
           python scripts/gemini_seo_auditor.py
 

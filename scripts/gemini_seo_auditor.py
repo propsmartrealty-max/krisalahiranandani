@@ -144,6 +144,29 @@ def call_gemini_grounded(api_key: str, prompt: str, use_search: bool = True) -> 
     return text, used_model, search_used, queries, chunks
 
 
+def call_openai_web_search(api_key: str, prompt: str) -> tuple:
+    """Optional live Web Search pass via OpenAI Responses API when OPENAI_API_KEY has credits."""
+    res = requests.post(
+        "https://api.openai.com/v1/responses",
+        headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
+        json={"model": os.getenv("OPENAI_MODEL", "gpt-4o-mini"), "tools": [{"type": "web_search"}], "input": prompt},
+        timeout=60,
+    )
+    res.raise_for_status()
+    data = res.json()
+    text_parts = []
+    citations = []
+    for item in data.get("output", []) or []:
+        if item.get("type") == "message":
+            for c in item.get("content", []) or []:
+                if c.get("text"):
+                    text_parts.append(c["text"])
+                for ann in c.get("annotations", []) or []:
+                    if ann.get("url"):
+                        citations.append({"title": ann.get("title", ""), "uri": ann["url"]})
+    return "\n".join(text_parts).strip(), citations
+
+
 def main() -> int:
     load_dotenv()
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
@@ -164,6 +187,18 @@ def main() -> int:
         serp_text, used_model, search_used, web_queries, sources = call_gemini_grounded(
             api_key, serp_prompt, use_search=True
         )
+
+        openai_key = os.getenv("OPENAI_API_KEY", "").strip()
+        if not search_used and openai_key:
+            try:
+                oa_text, oa_sources = call_openai_web_search(openai_key, serp_prompt)
+                if oa_text:
+                    serp_text = oa_text
+                    sources = oa_sources
+                    search_used = True
+                    used_model = f"{used_model} + openai-web-search"
+            except Exception as oa_exc:
+                print(f"[OPENAI] Web Search skipped: {oa_exc}")
 
         audit_prompt = (
             "You are a Principal Technical SEO & Google Search Quality Rater.\n"
