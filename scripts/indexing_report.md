@@ -1,12 +1,12 @@
 # Krisala Hiranandani Township — Enterprise Google Indexing Report
-**Generated:** 2026-12-30 18:16:35 UTC  
+**Generated:** 2026-12-30 18:49:08 UTC  
 **GSC Property:** `sc-domain:krisalahiranandanitownships.com`  
 **Mode:** `LIVE`  
 
 ## 1. Service Account & Project Quota Pool
 | GCP Project ID | Service Account Email | Daily Safe Used / Cap | Cooldown Status |
 | :--- | :--- | :---: | :---: |
-| `vivid-reality-419916` | `hiranandani@vivid-reality-419916.iam.gserviceaccount.com, krisalahiranandani@vivid-reality-419916.iam.gserviceaccount.com` | 0 / 190 | READY |
+| `vivid-reality-419916` | `hiranandani@vivid-reality-419916.iam.gserviceaccount.com, krisalahiranandani@vivid-reality-419916.iam.gserviceaccount.com` | 0 / 190 | EXHAUSTED (429 Cooldown) |
 
 ## 2. Ecosystem Coverage & Dispatch Telemetry
 - **Canonical Sitemap URLs Discovered:** 216
