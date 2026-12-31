@@ -60,6 +60,7 @@ jobs:
           MODE="${{ github.event.inputs.run_mode || 'full' }}"
           echo "Running Enterprise Google Indexing Suite in mode: $MODE"
           python scripts/enterprise_google_indexing_suite.py --mode "$MODE" --live-preflight
+          python scripts/enterprise_google_fetcher.py --full
 
       - name: Execute IndexNow Multi-Engine Sync
         run: |

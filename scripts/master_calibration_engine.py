@@ -39,7 +39,12 @@ def main() -> int:
         ["scripts/enterprise_google_indexing_suite.py", "--mode", "broadcast"],
         allow_fail=True,
     )
-    run_step("5. Google Indexing API Status", ["scripts/google_indexing.py", "--status"], allow_fail=True)
+    run_step(
+        "5. Enterprise Google & AI Search Fetcher",
+        ["scripts/enterprise_google_fetcher.py"],
+        allow_fail=True,
+    )
+    run_step("6. Google Indexing API Status", ["scripts/google_indexing.py", "--status"], allow_fail=True)
     print(f"\nMaster Calibration Completed: {datetime.now(timezone.utc).isoformat()}")
     return 0
 

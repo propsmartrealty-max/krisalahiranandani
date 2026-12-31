@@ -879,11 +879,11 @@ export async function onRequest(context) {
  newHeaders.set('CDN-Cache-Control', 'max-age=31536000');
  }
 
- // Edge Caching Calibration for HTML routes (Sub-15ms TTFB Stale-While-Revalidate)
+ // Edge Caching Calibration for HTML routes (Preserve Vary: Accept for Markdown-for-Agents)
  if (path === '/' || path.endsWith('.html') || !path.includes('.')) {
- newHeaders.set('Cache-Control', 'public, max-age=0, s-maxage=86400, stale-while-revalidate=604800');
- newHeaders.set('Cloudflare-CDN-Cache-Control', 'max-age=86400, stale-while-revalidate=604800');
- newHeaders.set('CDN-Cache-Control', 'max-age=86400, stale-while-revalidate=604800');
+ newHeaders.set('Cache-Control', 'public, max-age=0, must-revalidate');
+ newHeaders.set('Cloudflare-CDN-Cache-Control', 'no-store');
+ newHeaders.set('CDN-Cache-Control', 'no-store');
  }
 
  // Strip revealing server headers
