@@ -21,9 +21,11 @@
 
 /*.html
   Cache-Control: public, max-age=0, must-revalidate
+  Cloudflare-CDN-Cache-Control: no-store
 
 /
   Cache-Control: public, max-age=0, must-revalidate
+  Cloudflare-CDN-Cache-Control: no-store
 
 /sw.js
   Cache-Control: no-cache, no-store, must-revalidate
